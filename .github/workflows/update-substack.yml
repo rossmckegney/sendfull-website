@@ -1,9 +1,9 @@
 name: Update Substack cards
 
+# The daily 14:00 UTC schedule was removed. GitHub Actions gets HTTP 403
+# from the Substack feed, so the job failed every morning. The homepage
+# cards stay as static HTML. This workflow can still be run by hand.
 on:
-  schedule:
-    # Daily at 14:00 UTC.
-    - cron: "0 14 * * *"
   workflow_dispatch:
 
 permissions:
