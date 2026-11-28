@@ -425,6 +425,12 @@
 .book-tour-register {
   margin-top: var(--spaceS);
 }
+[data-hero-words] {
+  flex-wrap: nowrap;
+}
+[data-hero-words] ._word_11075_122 {
+  white-space: nowrap;
+}
 .service-page .book-tour-inner > h2 {
   margin-top: var(--space2XL);
   padding-top: var(--space2XL);
