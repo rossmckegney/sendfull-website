@@ -15,11 +15,11 @@
     <meta name="color-scheme" content="light" />
     <meta
       name="description"
-      content="Take the Automation Readiness Diagnostic — a 15-question, 8-minute self-assessment that plots one AI initiative on the Autonomy Decision Matrix."
+      content="Fifteen questions, about eight minutes. See where one automation project sits: Hold, Question, Assist, or Automate."
     />
     <link rel="canonical" href="https://www.sendfull.com/diagnostic/start/" />
     <meta property="og:title" content="The Automation Readiness Diagnostic · Sendfull" />
-    <meta property="og:description" content="Take the Automation Readiness Diagnostic — a 15-question, 8-minute self-assessment that plots one AI initiative on the Autonomy Decision Matrix." />
+    <meta property="og:description" content="Fifteen questions, about eight minutes. See where one automation project sits: Hold, Question, Assist, or Automate." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.sendfull.com/diagnostic/start/" />
     <meta property="og:site_name" content="Sendfull" />
@@ -29,7 +29,7 @@
     <meta property="og:image:height" content="675" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Automation Readiness Diagnostic · Sendfull" />
-    <meta name="twitter:description" content="Take the Automation Readiness Diagnostic — a 15-question, 8-minute self-assessment that plots one AI initiative on the Autonomy Decision Matrix." />
+    <meta name="twitter:description" content="Fifteen questions, about eight minutes. See where one automation project sits: Hold, Question, Assist, or Automate." />
     <meta name="twitter:image" content="https://www.sendfull.com/social-image.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" />
@@ -39,7 +39,7 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/sendfull-app.css?v=8" />
+    <link rel="stylesheet" href="/assets/sendfull-app.css?v=10" />
     <title>The Automation Readiness Diagnostic · Sendfull</title>
   </head>
   <body>
@@ -61,12 +61,13 @@
             </svg>
             <span>Sendfull <span class="brand-sub">/ Diagnostic</span></span>
           </a>
-          <div id="diag-bar-extra" class="diag-bar-extra" style="display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-4);flex:1"></div>
+          <div id="diag-bar-extra" class="diag-bar-extra"></div>
         </div>
       </div>
 
       <!-- ================= STAGE ================= -->
       <main id="main-content" class="diag-stage">
+        <div id="diag-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
         <div id="diag-panel" class="diag-panel"></div>
       </main>
     </div>
@@ -77,8 +78,8 @@
       </div>
     </noscript>
 
-    <script src="/assets/matrix.js?v=5"></script>
-    <script src="/assets/diagnostic-quiz.js?v=18"></script>
+    <script src="/assets/matrix.js?v=6"></script>
+    <script src="/assets/diagnostic-quiz.js?v=20"></script>
   <script type="text/javascript">
 _linkedin_partner_id = "10418044";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];

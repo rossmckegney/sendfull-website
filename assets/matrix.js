@@ -105,7 +105,7 @@
         ty +
         '%">' +
         '<span class="matrix-target-dot"></span>' +
-        '<span class="matrix-target-label">North Star</span>' +
+        '<span class="matrix-target-label">Goal</span>' +
         '</div>';
 
     var arrow = isAtAutomate
