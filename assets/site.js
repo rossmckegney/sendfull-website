@@ -93,7 +93,7 @@
     if (!row) return;
 
     var disciplines = [
-      'product teams',
+      'for product teams',
       'the diagnostic',
       'the workshop',
       'the book',
