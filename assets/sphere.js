@@ -63,7 +63,7 @@ void main() {
   vec3 color = vec3(vUv * (0.2 - 2.0 * noise), 1.0);
   vec3 finalColors = vec3(color.r, color.b * 1.5, color.r);
   vec3 cosColor = cos(finalColors * noise * 3.0);
-  vec4 diffuseColor = vec4(cosColor.r * 0.7, cosColor.g * 0.25, cosColor.b * 1.0, 1.0);
+  vec4 diffuseColor = vec4(0.831, 0.659, 0.871, 1.0);
   ReflectedLight reflectedLight = ReflectedLight(vec3(0.0), vec3(0.0), vec3(0.0), vec3(0.0));
   vec3 totalEmissiveRadiance = emissive;
 
@@ -97,7 +97,15 @@ void main() {
 	#include <premultiplied_alpha_fragment>
 	#include <dithering_fragment>
 
-  gl_FragColor = vec4(outgoingLight, diffuseColor.a);
+  // Phong lighting still drives the motion, but its dark side is near black.
+  // Fold that shading into a soft lavender so navy #1D2758 stays readable.
+  // Stops are sRGB #D4A8DE and #F3E6F8, both in the book mauve family.
+  float shade = clamp(max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)), 0.0, 1.0);
+  float shift = clamp(cosColor.b * 0.5 + 0.5, 0.0, 1.0);
+  float lavenderMix = clamp(shade * 0.7 + shift * 0.3, 0.0, 1.0);
+  vec3 lavenderDeep = vec3(0.831, 0.659, 0.871);
+  vec3 lavenderPale = vec3(0.953, 0.902, 0.973);
+  gl_FragColor = vec4(mix(lavenderDeep, lavenderPale, lavenderMix), 1.0);
 }
 `;
 
