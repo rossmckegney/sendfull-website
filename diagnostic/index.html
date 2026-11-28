@@ -15,11 +15,11 @@
     <meta name="color-scheme" content="light" />
     <meta
       name="description"
-      content="About 8 minutes, 15 questions. You get your quadrant on the Autonomy Decision Matrix and a next step."
+      content="Do you have a project in mind where AI could be used to automate tasks or workflows? Fifteen questions help you decide how to proceed."
     />
     <link rel="canonical" href="https://www.sendfull.com/diagnostic/" />
     <meta property="og:title" content="The Automation Readiness Diagnostic · Sendfull" />
-    <meta property="og:description" content="About 8 minutes, 15 questions. You get your quadrant on the Autonomy Decision Matrix and a next step." />
+    <meta property="og:description" content="Do you have a project in mind where AI could be used to automate tasks or workflows? Fifteen questions help you decide how to proceed." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.sendfull.com/diagnostic/" />
     <meta property="og:site_name" content="Sendfull" />
@@ -29,7 +29,7 @@
     <meta property="og:image:height" content="675" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Automation Readiness Diagnostic · Sendfull" />
-    <meta name="twitter:description" content="About 8 minutes, 15 questions. You get your quadrant on the Autonomy Decision Matrix and a next step." />
+    <meta name="twitter:description" content="Do you have a project in mind where AI could be used to automate tasks or workflows? Fifteen questions help you decide how to proceed." />
     <meta name="twitter:image" content="https://www.sendfull.com/social-image.png" />
     <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
     <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
@@ -43,7 +43,7 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/sendfull-app.css?v=12" />
+    <link rel="stylesheet" href="/assets/sendfull-app.css?v=13" />
     <title>The Automation Readiness Diagnostic · Sendfull</title>
   </head>
   <body>
@@ -60,9 +60,14 @@
           <span>Sendfull <span class="brand-sub">/ Diagnostic</span></span>
         </a>
         <div class="nav-links">
-          <a href="/diagnostic" class="nav-link active">The Diagnostic</a>
-          <a href="/workshop" class="nav-link">The Workshop</a>
-          <a href="/diagnostic/start" class="btn btn-primary btn-sm">Start diagnostic</a>
+          <a href="/diagnostic" class="nav-link active">Diagnostic</a>
+          <a href="/workshop" class="nav-link">Workshop</a>
+          <a href="/book" class="nav-link">Book</a>
+          <a href="/frameworks" class="nav-link">Frameworks</a>
+          <a href="/resources" class="nav-link">Resources</a>
+          <a href="/about" class="nav-link">About</a>
+          <a href="/book-tour" class="nav-link">Book tour</a>
+          <a href="/book-a-call" class="btn btn-primary btn-sm" data-ga-event="book_call_click">Book a call</a>
         </div>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
           <span></span>
@@ -70,9 +75,14 @@
       </div>
       <div class="nav-mobile">
         <div class="container nav-mobile-inner">
-          <a href="/diagnostic" class="nav-mobile-link">The Diagnostic</a>
-          <a href="/workshop" class="nav-mobile-link">The Workshop</a>
-          <a href="/diagnostic/start" class="btn btn-primary btn-block" style="margin-top: 16px">Start diagnostic</a>
+          <a href="/diagnostic" class="nav-mobile-link">Diagnostic</a>
+          <a href="/workshop" class="nav-mobile-link">Workshop</a>
+          <a href="/book" class="nav-mobile-link">Book</a>
+          <a href="/frameworks" class="nav-mobile-link">Frameworks</a>
+          <a href="/resources" class="nav-mobile-link">Resources</a>
+          <a href="/about" class="nav-mobile-link">About</a>
+          <a href="/book-tour" class="nav-mobile-link">Book tour</a>
+          <a href="/book-a-call" class="btn btn-primary btn-block" style="margin-top: 16px" data-ga-event="book_call_click">Book a call</a>
         </div>
       </div>
     </nav>
@@ -83,6 +93,7 @@
         <h1 class="h1">Automation Readiness Diagnostic</h1>
         <img class="framework-image" src="/assets/autonomy-matrix-eWjywCOa.webp" width="1375" height="1380" alt="Autonomy Decision Matrix with four quadrants: Assist, Automate, Hold, and Question" />
         <p class="lead">Do you have a project in mind where AI could be used to automate tasks or workflows? Use this diagnostic to help decide how to proceed.</p>
+        <p><a href="/frameworks/autonomy-decision-matrix">The four quadrants, in words</a></p>
         <div>
           <a href="/diagnostic/start" class="btn btn-primary btn-lg">Start</a>
         </div>
@@ -95,7 +106,7 @@
           <div class="cta-band-inner stack gap-3">
             <h2 class="h2" id="book-call-heading">Book a call</h2>
             <p class="lead">A 30-minute scoping call.</p>
-            <div><a href="/contact" class="btn btn-primary btn-lg">Book a call</a></div>
+            <div><a href="/book-a-call" class="btn btn-primary btn-lg" data-ga-event="book_call_click">Book a call</a></div>
           </div>
         </div>
       </div>
@@ -142,6 +153,7 @@
     </footer>
 
     <script src="/assets/nav.js?v=4"></script>
+    <script src="/assets/track.js?v=1"></script>
     <script>
       document.getElementById('footer-year').textContent =
         '© ' + new Date().getFullYear() + ' Sendfull.';

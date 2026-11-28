@@ -504,7 +504,7 @@ h4 {
   border-bottom: 1px solid var(--border);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1100px) {
   .nav-links {
     display: none;
   }
@@ -2154,6 +2154,39 @@ h4 {
 }
 .diag-intro .lead {
   max-width: 38em;
+}
+.prose {
+  max-width: 68ch;
+}
+.prose p,
+.prose ul,
+.prose h2,
+.prose h3 {
+  margin-top: var(--sp-4);
+}
+.prose h2 {
+  margin-top: var(--sp-6);
+}
+.prose ul {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: var(--sp-3);
+}
+.prose img,
+.prose .framework-image {
+  margin-top: var(--sp-5);
+  border-radius: var(--r-m);
+}
+.link-list {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+  padding: 0;
+}
+.link-list a {
+  font-weight: 600;
 }
 .framework-y,
 .framework-x {

@@ -43,7 +43,7 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/sendfull-app.css?v=12" />
+    <link rel="stylesheet" href="/assets/sendfull-app.css?v=13" />
     <title>Strategy-First AI Workshop · Sendfull</title>
   </head>
   <body>
@@ -60,9 +60,14 @@
           <span>Sendfull <span class="brand-sub">/ Diagnostic</span></span>
         </a>
         <div class="nav-links">
-          <a href="/diagnostic" class="nav-link">The Diagnostic</a>
-          <a href="/workshop" class="nav-link active">The Workshop</a>
-          <a href="/diagnostic/start" class="btn btn-primary btn-sm">Start diagnostic</a>
+          <a href="/diagnostic" class="nav-link">Diagnostic</a>
+          <a href="/workshop" class="nav-link active">Workshop</a>
+          <a href="/book" class="nav-link">Book</a>
+          <a href="/frameworks" class="nav-link">Frameworks</a>
+          <a href="/resources" class="nav-link">Resources</a>
+          <a href="/about" class="nav-link">About</a>
+          <a href="/book-tour" class="nav-link">Book tour</a>
+          <a href="/book-a-call" class="btn btn-primary btn-sm" data-ga-event="book_call_click">Book a call</a>
         </div>
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
           <span></span>
@@ -70,9 +75,14 @@
       </div>
       <div class="nav-mobile">
         <div class="container nav-mobile-inner">
-          <a href="/diagnostic" class="nav-mobile-link">The Diagnostic</a>
-          <a href="/workshop" class="nav-mobile-link">The Workshop</a>
-          <a href="/diagnostic/start" class="btn btn-primary btn-block" style="margin-top: 16px">Start diagnostic</a>
+          <a href="/diagnostic" class="nav-mobile-link">Diagnostic</a>
+          <a href="/workshop" class="nav-mobile-link">Workshop</a>
+          <a href="/book" class="nav-mobile-link">Book</a>
+          <a href="/frameworks" class="nav-mobile-link">Frameworks</a>
+          <a href="/resources" class="nav-mobile-link">Resources</a>
+          <a href="/about" class="nav-mobile-link">About</a>
+          <a href="/book-tour" class="nav-mobile-link">Book tour</a>
+          <a href="/book-a-call" class="btn btn-primary btn-block" style="margin-top: 16px" data-ga-event="book_call_click">Book a call</a>
         </div>
       </div>
     </nav>
@@ -186,7 +196,7 @@
           <div class="cta-band-inner stack gap-3">
             <h2 class="h2" id="book-call-heading">Book a call</h2>
             <p class="lead">A 30-minute scoping call.</p>
-            <div><a href="/contact" class="btn btn-primary btn-lg">Book a call</a></div>
+            <div><a href="/book-a-call" class="btn btn-primary btn-lg" data-ga-event="book_call_click">Book a call</a></div>
           </div>
         </div>
       </div>
@@ -233,6 +243,7 @@
     </footer>
 
     <script src="/assets/nav.js?v=4"></script>
+    <script src="/assets/track.js?v=1"></script>
     <script src="/assets/reveal.js?v=4"></script>
     <script>
       document.getElementById('footer-year').textContent =

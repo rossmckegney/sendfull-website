@@ -474,6 +474,7 @@
     if (status === 'sent') return 'Sent to Sendfull. We’ll be in touch.';
     if (status === 'failed') return 'Could not send. Email ' + SENDFULL_EMAIL + '.';
     if (status === 'saved') return 'Saved in this browser.';
+    if (status === 'shared') return 'Shared scores. No name or email is in this link.';
     return 'Sending a summary to Sendfull.';
   }
 
@@ -842,7 +843,7 @@
       '<form id="q-form" class="q-form">' +
       '<div class="q-head">' +
       '<p class="q-section-tag">Section ' + q.section + ' of 3 · ' + esc(section.name) + '</p>' +
-      '<h2 class="q-text" id="diag-heading" tabindex="-1">' + esc(q.text) + '</h2>' +
+      '<h1 class="q-text" id="diag-heading" tabindex="-1">' + esc(q.text) + '</h1>' +
       '</div>' +
       '<p class="sr-only">Choose one answer. Arrow keys move between answers.</p>' +
       '<fieldset class="q-options">' +
@@ -894,7 +895,7 @@
     var couldPct = Math.round(r.could * 100);
     var shouldPct = Math.round(r.should * 100);
     var initiative = (state.lead && state.lead.initiative) || 'This project';
-    var emailNote = state.viewingSaved ? 'saved' : (state.emailStatus || 'sending');
+    var emailNote = state.emailStatus || (state.viewingSaved ? 'saved' : 'sending');
 
     host.innerHTML =
       '<div class="results">' +
@@ -1258,6 +1259,7 @@
         sendResultsEmail(state.lead, r);
       }
       state.phase = 'results';
+      writeShareHash(r);
       render();
     }, reduce ? 0 : COMPUTE_MS);
   }
@@ -1265,6 +1267,40 @@
   /* ============================================================
      BOOT
      ============================================================ */
+  function resultFromSections(section1, section2, section3) {
+    var could = section2 / 20;
+    var should = section3 / 20;
+    var quadrant = getQuadrant(could, should);
+    var riskBand = getRiskBand(section1);
+    return {
+      section1: section1,
+      section2: section2,
+      section3: section3,
+      could: could,
+      should: should,
+      quadrant: quadrant,
+      riskScore: section1,
+      riskBand: riskBand,
+      recommendationKey: getRecommendationKey(quadrant, section1),
+    };
+  }
+
+  function readSharedResult() {
+    var match = /^#s=(\d{1,2}),(\d{1,2}),(\d{1,2})$/.exec(window.location.hash || '');
+    if (!match) return null;
+    var scores = [1, 2, 3].map(function (i) { return parseInt(match[i], 10); });
+    if (scores.some(function (n) { return n < 0 || n > 20; })) return null;
+    return resultFromSections(scores[0], scores[1], scores[2]);
+  }
+
+  function writeShareHash(result) {
+    var hash = '#s=' + result.section1 + ',' + result.section2 + ',' + result.section3;
+    if (window.location.hash === hash) return;
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + hash);
+    }
+  }
+
   function init() {
     panelEl = document.getElementById('diag-panel');
     barExtraEl = document.getElementById('diag-bar-extra');
@@ -1273,6 +1309,17 @@
 
     /* hydrate any saved draft */
     var draft = loadDraft();
+    var shared = readSharedResult();
+    if (shared) {
+      state.result = shared;
+      state.viewingSaved = true;
+      state.emailStatus = 'shared';
+      state.phase = 'results';
+      savedSubmission = true;
+      render();
+      return;
+    }
+
     if (draft.lead) state.lead = draft.lead;
     if (draft.answers) state.answers = draft.answers;
 
