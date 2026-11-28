@@ -124,11 +124,6 @@
     --textLight: color-mix(in lab, var(--text) 60%, transparent);
   }
 
-  [data-theme='light'] ._canvas_va038_1 {
-    opacity: 0.28;
-    mix-blend-mode: multiply;
-  }
-
   [data-theme='light'] {
     /* Paper, navy ink, and coral from the book cover; mauve from the strategy-gap diagram. */
     --background: #F6F1EA;
