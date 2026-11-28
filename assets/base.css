@@ -327,8 +327,8 @@
 
 /* Book tour. Inner width matches the homepage content column (--maxWidthL). */
 .book-tour {
-  padding-top: var(--space5XL);
-  padding-bottom: var(--space3XL);
+  padding-top: var(--spaceOuter);
+  padding-bottom: 0;
 }
 .book-tour-inner {
   max-width: var(--maxWidthL);
@@ -341,7 +341,7 @@
   grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
   gap: var(--space2XL);
   align-items: center;
-  margin-bottom: var(--space2XL);
+  margin: 0;
 }
 .book-tour-cover {
   display: block;
@@ -351,19 +351,28 @@
   height: auto;
   display: block;
 }
-.book-tour h1 {
-  margin: var(--spaceS) 0 var(--spaceM);
-}
+.book-tour-hero-copy p,
 .book-tour-prose {
+  margin: 0;
   max-width: 68ch;
 }
-.book-tour > h2 {
-  margin-top: var(--space3XL);
-  margin-bottom: var(--spaceM);
+.book-tour-hero-copy p + p {
+  margin-top: var(--spaceS);
+}
+.book-tour h1 {
+  margin: var(--spaceS) 0;
+}
+.book-tour-prose + .book-tour-prose {
+  margin-top: var(--spaceM);
+}
+.book-tour-inner > h2 {
+  margin: var(--space2XL) 0 var(--spaceM);
+  border-top: 2px dashed #AA698A;
+  padding-top: var(--spaceL);
 }
 .book-tour-list {
   list-style: none;
-  margin: 0 0 var(--spaceL);
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -372,8 +381,9 @@
 .book-tour-event {
   margin: 0;
   padding: var(--spaceL);
-  border: 1px solid color-mix(in lab, var(--text) 15%, transparent);
+  border: 1px solid #C4A0B0;
   border-radius: var(--spaceM);
+  background: #FFFBF7;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -388,32 +398,17 @@
   font-weight: var(--fontWeightMedium);
   letter-spacing: 0.04em;
 }
-.book-tour-inner > h2 {
-  border-top: 2px dashed #AA698A;
-  padding-top: 1.25rem;
-}
-.book-tour-event {
-  background: #FFFBF7;
-  border-color: #C4A0B0;
-}
-.book-tour-figure {
-  margin: 0 0 var(--space3XL);
-  max-width: 280px;
-}
-.book-tour-figure img {
-  width: 100%;
-  height: auto;
-  border: 2px dashed #AA698A;
-  border-radius: 18px;
-  background: #FFFcf8;
-}
 .book-tour-register {
   margin-top: var(--spaceS);
 }
 @media (max-width: 696px) {
+  .book-tour {
+    padding-top: calc(var(--spaceOuter) + 4.5rem);
+  }
   .book-tour-hero {
     grid-template-columns: 1fr;
     justify-items: start;
+    gap: var(--spaceL);
   }
   .book-tour-cover {
     width: min(220px, 58%);
