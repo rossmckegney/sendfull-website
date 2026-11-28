@@ -10,6 +10,8 @@ The newsletter stays on Substack. Do not add a blog.sendfull.com. Guide pages ma
 
 The publisher of What Your Machines Should Do is Rosenfeld Media. Do not name any other publisher.
 
+Final copy only: never publish notes about how content was sourced, generated, or edited.
+
 The Kirkus line may be quoted exactly and linked to the Kirkus review. Endorsements may be quoted only when they appear on the Rosenfeld Media book page, exactly as published, with the name and title shown there. Trimming is allowed only with an ellipsis. Do not add star ratings or other testimonials, client names, or case studies.
 
 Public pages are final copy only. Do not publish notes about how content was sourced, made, or edited, such as “quoted as published,” “written from her essays,” or “the essays stay on Substack.” Keep real quotes with the person’s name and title, and normal source links.
