@@ -425,6 +425,13 @@
 .book-tour-register {
   margin-top: var(--spaceS);
 }
+.service-page .book-tour-inner > h2 {
+  margin-top: var(--space2XL);
+  padding-top: var(--space2XL);
+}
+.service-page .book-tour-inner > .offer-card {
+  margin-top: var(--space2XL);
+}
 .offer-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
