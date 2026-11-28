@@ -7,29 +7,29 @@
 
 /* ---------- tokens ---------- */
 :root {
-  /* surfaces */
-  --bg: oklch(13.5% 0.018 286);
-  --bg-2: oklch(16.5% 0.022 286);
-  --surface: oklch(20% 0.026 286);
-  --surface-2: oklch(24.5% 0.03 287);
-  --surface-3: oklch(29% 0.035 288);
+  /* surfaces: book-cover paper */
+  --bg: #F6F1EA;
+  --bg-2: #EFE6DC;
+  --surface: #FFFBF7;
+  --surface-2: #F3EBE3;
+  --surface-3: #E7DDD2;
 
-  /* lines */
-  --border: oklch(100% 0 0 / 0.08);
-  --border-2: oklch(100% 0 0 / 0.14);
-  --border-strong: oklch(100% 0 0 / 0.22);
+  /* lines: hand-drawn mauve from the strategy-gap diagram */
+  --border: #E4D3C4;
+  --border-2: #D7C3B4;
+  --border-strong: #AA698A;
 
-  /* brand */
-  --accent: oklch(60% 0.224 290);
-  --accent-bright: oklch(70% 0.19 292);
-  --accent-dim: oklch(60% 0.224 290 / 0.16);
-  --accent-glow: oklch(64% 0.224 291 / 0.45);
+  /* brand: navy ink and coral from the cover */
+  --accent: #2E4081;
+  --accent-bright: #3E56A0;
+  --accent-dim: #2E40811A;
+  --accent-glow: #2E408147;
 
   /* text */
-  --text: oklch(99% 0 0);
-  --text-body: oklch(99% 0 0 / 0.72);
-  --text-light: oklch(99% 0 0 / 0.52);
-  --text-faint: oklch(99% 0 0 / 0.34);
+  --text: #1D2758;
+  --text-body: #2C3450;
+  --text-light: #5A6172;
+  --text-faint: #6E6874;
 
   /* quadrant identity colors */
   --q-hold: oklch(66% 0.04 280);
@@ -66,7 +66,7 @@
 
   --maxw: 1140px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow: 0 30px 70px -30px oklch(0% 0 0 / 0.7);
+  --shadow: 0 24px 50px -28px #1D275833;
 }
 
 /* ---------- reset ---------- */
@@ -305,13 +305,13 @@ h4 {
 }
 
 .btn-ghost {
-  background: oklch(100% 0 0 / 0.04);
+  background: transparent;
   color: var(--text);
-  border: 1px solid var(--border-2);
+  border: 1.5px solid var(--border-strong);
 }
 .btn-ghost:hover {
-  background: oklch(100% 0 0 / 0.08);
-  border-color: var(--border-strong);
+  background: #2E40810F;
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 
@@ -344,7 +344,7 @@ h4 {
 .textlink {
   color: var(--accent-bright);
   font-weight: 500;
-  border-bottom: 1px solid oklch(70% 0.19 292 / 0.35);
+  border-bottom: 1px solid #C4A0B0;
   transition: border-color 0.2s var(--ease);
 }
 .textlink:hover {
@@ -375,7 +375,7 @@ h4 {
 .orb-2 {
   width: 380px;
   height: 380px;
-  background: radial-gradient(circle, oklch(58% 0.2 250) 0%, transparent 70%);
+  background: radial-gradient(circle, #D46656 0%, transparent 70%);
   bottom: -160px;
   left: -140px;
   opacity: 0.35;
@@ -384,8 +384,8 @@ h4 {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(oklch(100% 0 0 / 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(100% 0 0 / 0.025) 1px, transparent 1px);
+    linear-gradient(#2E408114 1px, transparent 1px),
+    linear-gradient(90deg, #2E408114 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 30%, black, transparent 75%);
 }
@@ -398,8 +398,7 @@ h4 {
   padding: var(--sp-6);
 }
 .card-glass {
-  background: oklch(100% 0 0 / 0.035);
-  backdrop-filter: blur(20px);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-l);
 }
@@ -412,7 +411,7 @@ h4 {
   top: 0;
   z-index: 50;
   backdrop-filter: blur(20px) saturate(140%);
-  background: oklch(13.5% 0.018 286 / 0.78);
+  background: color-mix(in srgb, var(--bg) 88%, white);
   border-bottom: 1px solid var(--border);
 }
 .nav-inner {
@@ -638,7 +637,7 @@ h4 {
   padding: 7px 14px;
   border-radius: 999px;
   background: var(--accent-dim);
-  border: 1px solid oklch(70% 0.19 292 / 0.3);
+  border: 1px solid #C4A0B0;
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 600;
@@ -710,7 +709,7 @@ h4 {
   height: 46px;
   border-radius: 12px;
   background: var(--accent-dim);
-  border: 1px solid oklch(70% 0.19 292 / 0.3);
+  border: 1px solid #C4A0B0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -744,7 +743,7 @@ h4 {
   font-weight: 700;
   background: var(--accent-dim);
   color: var(--accent-bright);
-  border: 1px solid oklch(70% 0.19 292 / 0.3);
+  border: 1px solid #C4A0B0;
 }
 
 /* ---------- CTA band ---------- */
@@ -754,8 +753,8 @@ h4 {
   padding: var(--sp-9) var(--sp-7);
   overflow: hidden;
   background:
-    radial-gradient(120% 140% at 80% 0%, oklch(60% 0.224 290 / 0.4) 0%, transparent 55%),
-    radial-gradient(110% 120% at 10% 100%, oklch(58% 0.2 250 / 0.32) 0%, transparent 55%),
+    radial-gradient(120% 140% at 80% 0%, #D466562E 0%, transparent 55%),
+    radial-gradient(110% 120% at 10% 100%, #2E40811F 0%, transparent 55%),
     var(--surface);
   border: 1px solid var(--border-2);
   text-align: center;
@@ -796,7 +795,7 @@ h4 {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: oklch(13.5% 0.018 286 / 0.85);
+  background: color-mix(in srgb, var(--bg) 90%, white);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
 }
@@ -1160,7 +1159,7 @@ h4 {
   background: white;
   border: 3px solid var(--accent);
   transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 6px oklch(60% 0.224 290 / 0.25);
+  box-shadow: 0 0 0 6px #2E408140;
 }
 .matrix-marker-ring {
   position: absolute;
@@ -1294,7 +1293,7 @@ h4 {
   overflow: hidden;
   border: 1px solid var(--border-2);
   background:
-    radial-gradient(130% 130% at 85% 0%, var(--verdict-glow, oklch(60% 0.224 290 / 0.34)) 0%, transparent 58%),
+    radial-gradient(130% 130% at 85% 0%, var(--verdict-glow, #D4665540) 0%, transparent 58%),
     var(--surface);
 }
 .verdict-inner {
@@ -1411,9 +1410,9 @@ h4 {
 /* recommendation */
 .rec {
   border-radius: var(--r-l);
-  border: 1px solid oklch(70% 0.19 292 / 0.32);
+  border: 1px solid #C4A0B0;
   background:
-    radial-gradient(120% 130% at 100% 0%, oklch(60% 0.224 290 / 0.2) 0%, transparent 60%),
+    radial-gradient(120% 130% at 100% 0%, #D4665533 0%, transparent 60%),
     var(--surface);
   padding: var(--sp-6);
 }
@@ -1452,7 +1451,7 @@ h4 {
   padding: var(--sp-5);
 }
 .tl-node.dest {
-  border-color: oklch(70% 0.19 292 / 0.35);
+  border-color: #C4A0B0;
   background: var(--accent-dim);
 }
 .tl-tag {
@@ -1608,7 +1607,7 @@ h4 {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  border: 1px solid oklch(70% 0.19 292 / 0.4);
+  border: 1px solid #AA698A;
   color: var(--accent-bright);
   display: flex;
   align-items: center;
