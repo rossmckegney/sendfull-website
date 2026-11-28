@@ -1,0 +1,24 @@
+# Sendfull
+
+Sendfull helps product teams decide where automation fits, and where it does not. Stefanie Hutka, PhD, is Head of Design Research. Her book, What Your Machines Should Do, was published by Rosenfeld Media on November 10, 2026.
+
+## Pages
+
+- https://www.sendfull.com/ : Automate tasks, not jobs. For product teams.
+- https://www.sendfull.com/about/ : Stefanie Hutka
+- https://www.sendfull.com/frameworks/autonomy-decision-matrix/ : Could you automate it, and should you. Assist, Automate, Hold, Question.
+- https://www.sendfull.com/frameworks/automation-strategy-gap/ : Aspiration versus what the organization can deliver.
+- https://www.sendfull.com/frameworks/ : The other workshop frameworks, in short.
+- https://www.sendfull.com/diagnostic/ : Fifteen questions, about eight minutes, for one project.
+- https://www.sendfull.com/workshop/ : Two hours for 5 to 8 senior leaders.
+- https://www.sendfull.com/book/ : What Your Machines Should Do
+- https://www.sendfull.com/resources/ : A guide to the Sendfull Substack. Essays stay on Substack.
+- https://www.sendfull.com/faq/ : Short answers
+- https://www.sendfull.com/book-tour/ : Talks
+- https://www.sendfull.com/book-a-call/ : A 30-minute scoping call. The contact form is the request path until a scheduler is connected.
+
+## Also
+
+- Book: https://rosenfeldmedia.com/books/what-your-machines-should-do/
+- Newsletter: https://sendfull.substack.com
+- Stefanie Hutka: https://www.stefaniehutka.com/

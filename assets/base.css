@@ -1,4 +1,4 @@
-@layer theme, base, components, layout;
+@layer theme, base, product, components, layout;
 
 @layer theme {
   :root {
@@ -424,6 +424,41 @@
 }
 .book-tour-register {
   margin-top: var(--spaceS);
+}
+.book-tour-inner > h3 {
+  margin: var(--spaceL) 0 var(--spaceS);
+}
+.book-tour-inner blockquote {
+  margin: var(--spaceL) 0;
+  padding-left: var(--spaceM);
+  border-left: 3px solid #aa698a;
+  max-width: 68ch;
+}
+.book-tour-inner blockquote p {
+  margin: 0;
+}
+.book-tour-inner .doc-credit {
+  margin-top: var(--spaceS);
+}
+.book-tour-inner img.doc-img {
+  width: min(100%, 420px);
+  height: auto;
+  display: block;
+  margin: var(--spaceL) 0;
+}
+.book-tour-inner ul {
+  margin: var(--spaceM) 0 0;
+  padding-left: 1.2em;
+  max-width: 68ch;
+}
+.book-tour-inner li + li {
+  margin-top: var(--spaceS);
+}
+@media (max-width: 696px) {
+  body.sf-product main._section_cvvm4_2,
+  body.sf-product .diag._section_cvvm4_2 {
+    padding-top: calc(var(--spaceOuter) + 4.5rem);
+  }
 }
 @media (max-width: 696px) {
   .book-tour {

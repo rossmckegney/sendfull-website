@@ -1,3 +1,4 @@
+@layer product {
 /* =================================================================
    Automation Readiness Diagnostic — design system
    Visual language matched to sendfull.com:
@@ -87,8 +88,8 @@ body {
   background: var(--bg);
   color: var(--text-body);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.62;
+  font-size: var(--fontSizeBodyM);
+  line-height: var(--lineHeightBody);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'cv11', 'ss01';
@@ -121,6 +122,11 @@ a {
   text-decoration: none;
 }
 
+main ul,
+main ol {
+  padding-left: 1.2em;
+}
+
 ::selection {
   background: var(--accent);
   color: white;
@@ -147,23 +153,23 @@ h4 {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.15rem, 7vw, 5.6rem);
-  line-height: 1.03;
-  letter-spacing: -0.034em;
+  font-weight: var(--fontWeightBold);
+  font-size: var(--fontSizeH1);
+  line-height: var(--lineHeightTitle);
+  letter-spacing: 0;
   color: var(--text);
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
 .h1 {
-  font-size: clamp(2.1rem, 4.3vw, 3.4rem);
+  font-size: var(--fontSizeH2);
 }
 .h2 {
-  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-size: var(--fontSizeH3);
 }
 .h3 {
-  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  font-size: var(--fontSizeH4);
 }
 
 .lead {
@@ -175,7 +181,7 @@ h4 {
 .eyebrow {
   font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: var(--fontWeightMedium);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent-bright);
@@ -273,10 +279,10 @@ h4 {
   gap: var(--sp-2);
   height: 3.5rem;
   padding: 0 var(--sp-6);
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 600;
+  font-size: var(--fontSizeBodyS);
+  font-weight: var(--fontWeightMedium);
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition:
@@ -399,15 +405,15 @@ h4 {
 
 /* ---------- cards ---------- */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  background: #FFFBF7;
+  border: 1px solid #C4A0B0;
+  border-radius: 16px;
   padding: var(--sp-6);
 }
 .card-glass {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  background: #FFFBF7;
+  border: 1px solid #C4A0B0;
+  border-radius: 16px;
 }
 
 /* ================================================================
@@ -511,7 +517,7 @@ h4 {
   border-bottom: 1px solid var(--border);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 1100px) {
   .nav-links {
     display: none;
   }
@@ -1550,9 +1556,9 @@ h4 {
   }
 }
 .agenda-day {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  background: #FFFBF7;
+  border: 1px solid #C4A0B0;
+  border-radius: 16px;
   padding: var(--sp-6);
 }
 .agenda-daytag {
@@ -1569,6 +1575,7 @@ h4 {
   flex-direction: column;
   gap: var(--sp-4);
   margin-top: var(--sp-4);
+  padding-left: 0;
 }
 .agenda-list li {
   display: flex;
@@ -2162,6 +2169,39 @@ h4 {
 .diag-intro .lead {
   max-width: 38em;
 }
+.prose {
+  max-width: 68ch;
+}
+.prose p,
+.prose ul,
+.prose h2,
+.prose h3 {
+  margin-top: var(--sp-4);
+}
+.prose h2 {
+  margin-top: var(--sp-6);
+}
+.prose ul {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: var(--sp-3);
+}
+.prose img,
+.prose .framework-image {
+  margin-top: var(--sp-5);
+  border-radius: var(--r-m);
+}
+.link-list {
+  list-style: none;
+  display: grid;
+  gap: var(--sp-4);
+  margin-top: var(--sp-5);
+  padding: 0;
+}
+.link-list a {
+  font-weight: 600;
+}
 .framework-y,
 .framework-x {
   font-family: var(--font-display);
@@ -2464,4 +2504,6 @@ fieldset.q-options {
   .rec {
     break-inside: avoid;
   }
+}
+
 }
