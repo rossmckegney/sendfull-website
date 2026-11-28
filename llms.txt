@@ -28,4 +28,3 @@ Sendfull helps product teams decide where automation fits, and where it does not
 - Book: https://rosenfeldmedia.com/books/what-your-machines-should-do/
 - Newsletter: https://sendfull.substack.com
 - Kirkus review: https://www.kirkusreviews.com/book-reviews/stefanie-hutka/what-your-machines-should-do/
-- Stefanie Hutka: https://www.stefaniehutka.com/

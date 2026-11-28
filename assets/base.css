@@ -471,7 +471,7 @@
   width: min(100%, 36rem);
   height: auto;
   display: block;
-  margin: var(--spaceL) 0 0;
+  margin: var(--spaceL) 0 var(--spaceM);
 }
 @media (max-width: 696px) {
   .offer-grid {
@@ -517,23 +517,46 @@
 .book-tour-inner li + li {
   margin-top: var(--spaceS);
 }
-.footer-links {
+.site-footer-nav {
   flex: 1 0 100%;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 12rem));
   justify-content: center;
-  gap: 0.35rem 1.1rem;
-  margin: 0 0 var(--spaceL);
+  gap: var(--spaceXL) var(--space2XL);
+  margin: 0 0 var(--spaceXL);
+  padding: 0;
+  text-align: left;
+}
+.site-footer-nav ul {
+  list-style: none;
+  margin: 0;
   padding: 0;
 }
-.footer-links a {
-  color: var(--textLight);
+.site-footer-label {
+  margin: 0 0 var(--spaceS);
   font-size: var(--fontSizeBodyXS);
-  line-height: 1.4;
+  font-weight: var(--fontWeightMedium);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--textLight);
+}
+.site-footer-nav a {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--textBody);
+  font-size: var(--fontSizeBodyS);
+  line-height: 1.35;
   text-decoration: none;
 }
-.footer-links a:hover {
+.site-footer-nav a:hover {
   color: var(--accent);
+}
+@media (max-width: 696px) {
+  .site-footer-nav {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
 }
 .book-praise {
   padding-bottom: var(--space2XL);
