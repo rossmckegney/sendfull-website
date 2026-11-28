@@ -522,4 +522,149 @@
   .book-tour-event {
     padding: var(--spaceM);
   }
+  .book-page .book-tour-cover {
+    width: min(260px, 72%);
+  }
+  .book-facts,
+  .book-page-quotes,
+  .book-author {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-page .book-tour-hero {
+  grid-template-columns: minmax(200px, 300px) minmax(0, 1fr);
+  align-items: center;
+}
+.book-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spaceM);
+  margin-top: var(--spaceL);
+}
+.book-page-note {
+  margin: var(--spaceS) 0 0;
+  max-width: 42ch;
+}
+.book-facts,
+.book-page-quotes {
+  list-style: none;
+  margin: var(--spaceL) 0 0;
+  padding: 0;
+  max-width: none;
+  display: grid;
+  gap: var(--spaceS);
+}
+.book-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.book-facts li,
+.book-page-quotes li {
+  margin: 0;
+}
+.book-facts li {
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+  padding: var(--spaceM);
+}
+.book-facts span {
+  display: block;
+  color: #b84336;
+  font-weight: var(--fontWeightMedium);
+  margin-bottom: 0.2rem;
+}
+.book-pull {
+  margin-top: var(--space2XL);
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+  padding: var(--space2XL) var(--spaceL);
+}
+.book-pull p {
+  margin: 0;
+  max-width: 36ch;
+}
+.book-pull .doc-credit {
+  margin-top: var(--spaceM);
+  max-width: none;
+}
+.book-chapters {
+  list-style: none;
+  margin: var(--spaceM) 0 0;
+  padding: 0;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spaceS);
+}
+.book-chapters li {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: var(--spaceM);
+  align-items: center;
+  margin: 0;
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+  padding: var(--spaceM) var(--spaceL);
+}
+.book-chapter-num {
+  color: #b84336;
+  font-weight: var(--fontWeightMedium);
+  font-variant-numeric: tabular-nums;
+}
+.book-page-quotes {
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spaceL);
+}
+.book-quote-card {
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+  padding: var(--spaceL);
+  margin: 0;
+}
+.book-quote-card p {
+  margin: 0;
+}
+.book-quote-card .doc-credit {
+  margin-top: var(--spaceM);
+}
+.book-author {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) minmax(0, 1fr);
+  gap: var(--spaceL);
+  align-items: center;
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+  padding: var(--spaceL);
+  margin-top: var(--spaceM);
+}
+.book-author img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.book-author p + p {
+  margin-top: var(--spaceS);
+}
+.book-buy {
+  margin-top: var(--space2XL);
+  text-align: center;
+}
+@media (max-width: 696px) {
+  .book-page .book-tour-hero {
+    grid-template-columns: 1fr;
+  }
+  .book-page .book-tour-cover {
+    width: min(260px, 72%);
+  }
+  .book-facts,
+  .book-page-quotes,
+  .book-author {
+    grid-template-columns: 1fr;
+  }
 }
