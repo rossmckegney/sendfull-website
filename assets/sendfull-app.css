@@ -2268,6 +2268,25 @@ h4 {
   margin: 0;
 }
 .diag-bar .brand { display: none; }
+.diag._section_cvvm4_2 .diag-bar {
+  background: transparent;
+  border-bottom: 0;
+  backdrop-filter: none;
+}
+.diag._section_cvvm4_2 .diag-bar-inner {
+  width: min(100%, 720px);
+  margin-inline: auto;
+  height: auto;
+  min-height: 44px;
+  padding-top: var(--sp-4);
+}
+.diag-column > .book-call-card,
+.diag-intro > .book-call-card,
+.container > .book-call-card {
+  width: 100%;
+  max-width: none;
+  margin-top: var(--sp-6);
+}
 .diag-bar-extra {
   display: flex;
   align-items: center;
