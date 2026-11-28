@@ -2123,6 +2123,11 @@ h4 {
 .framework {
   width: min(100%, 420px);
 }
+.framework-image {
+  width: min(100%, 420px);
+  height: auto;
+  display: block;
+}
 .framework-y,
 .framework-x {
   font-family: var(--font-display);
