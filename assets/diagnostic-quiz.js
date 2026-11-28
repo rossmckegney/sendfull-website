@@ -929,7 +929,7 @@
       '<div class="card diag-card next-steps">' +
       '<h2 class="h3">Next</h2>' +
       '<ul class="next-list">' +
-      '<li><a class="textlink" href="/contact">Contact Sendfull</a></li>' +
+      '<li><a class="textlink" href="/contact">Book a call</a></li>' +
       '<li><a class="textlink" href="/workshop">Strategy-First AI Workshop</a>' +
       '<span class="muted">Two-hour executive engagement</span></li>' +
       '<li><a class="textlink" href="https://rosenfeldmedia.com/books/what-your-machines-should-do/" target="_blank" rel="noreferrer">What Your Machines Should Do</a></li>' +
