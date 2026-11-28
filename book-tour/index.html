@@ -132,24 +132,6 @@
         <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="upcoming-heading">Upcoming talks</h2>
         <p class="_text_13dm1_2 book-tour-empty" id="upcoming-empty" hidden data-size="m">No upcoming talks are listed. Past stops are below.</p>
         <ul class="book-tour-list" id="upcoming-talks">
-          <li class="book-tour-event" data-event-date="2026-11-25">
-            <p class="book-tour-date"><time datetime="2026-11-25">November 25, 2026</time> · 6:00 PM</p>
-            <p class="_text_13dm1_2" data-size="l" data-weight="medium">Rotman Business School</p>
-            <p class="_text_13dm1_2" data-size="m">Toronto</p>
-            <p class="_text_13dm1_2" data-size="s">Desautels Hall, Rotman School of Management, University of Toronto. In person and virtual. Presented by Rotman and the Business Design Initiative.</p>
-            <a class="_button_7hj7f_2 book-tour-register" href="https://www.rotman.utoronto.ca/news-events-and-ideas/public-events/events-listings/2026/november-2026/november-25stef-hutka/" target="_blank" rel="noopener noreferrer" data-ga-event="register_click" data-event-label="rotman_nov25">
-              <span class="_text_7hj7f_132">Register</span>
-            </a>
-          </li>
-          <li class="book-tour-event" data-event-date="2026-11-26">
-            <p class="book-tour-date"><time datetime="2026-11-26">November 26, 2026</time> · 5:30 PM</p>
-            <p class="_text_13dm1_2" data-size="l" data-weight="medium">DesignMeets &amp; OCAD U</p>
-            <p class="_text_13dm1_2" data-size="m">Toronto</p>
-            <p class="_text_13dm1_2" data-size="s">Rosalie Sharp Pavilion, OCAD University. Presented by DesignMeets and the OCAD U Faculty of Design.</p>
-            <a class="_button_7hj7f_2 book-tour-register" href="https://www.eventbrite.ca/e/what-your-machines-should-do-in-discussion-with-author-stef-hutka-tickets-2001009379921" target="_blank" rel="noopener noreferrer" data-ga-event="register_click" data-event-label="designmeets_ocad_nov26">
-              <span class="_text_7hj7f_132">Register</span>
-            </a>
-          </li>
           <li class="book-tour-event" data-event-date="2026-12-02">
             <p class="book-tour-date"><time datetime="2026-12-02">December 2, 2026</time></p>
             <p class="_text_13dm1_2" data-size="l" data-weight="medium">Service Design Book Club</p>
@@ -174,6 +156,18 @@
             <p class="book-tour-date"><time datetime="2026-11-03">November 3, 2026</time></p>
             <p class="_text_13dm1_2" data-size="l" data-weight="medium">UC Berkeley, Jacobs Institute for Design Innovation</p>
             <p class="_text_13dm1_2" data-size="m">Berkeley · Tour kickoff</p>
+          </li>
+          <li class="book-tour-event" data-event-date="2026-11-25">
+            <p class="book-tour-date"><time datetime="2026-11-25">November 25, 2026</time> · 6:00 PM</p>
+            <p class="_text_13dm1_2" data-size="l" data-weight="medium">Rotman Business School</p>
+            <p class="_text_13dm1_2" data-size="m">Toronto</p>
+            <p class="_text_13dm1_2" data-size="s">Desautels Hall, Rotman School of Management, University of Toronto. In person and virtual. Presented by Rotman and the Business Design Initiative.</p>
+          </li>
+          <li class="book-tour-event" data-event-date="2026-11-26">
+            <p class="book-tour-date"><time datetime="2026-11-26">November 26, 2026</time> · 5:30 PM</p>
+            <p class="_text_13dm1_2" data-size="l" data-weight="medium">DesignMeets &amp; OCAD U</p>
+            <p class="_text_13dm1_2" data-size="m">Toronto</p>
+            <p class="_text_13dm1_2" data-size="s">Rosalie Sharp Pavilion, OCAD University. Presented by DesignMeets and the OCAD U Faculty of Design.</p>
           </li>
         </ul>
 
@@ -201,13 +195,43 @@
         var past = document.getElementById('past-stops');
         var empty = document.getElementById('upcoming-empty');
         if (!upcoming || !past) return;
-        var now = new Date();
-        var today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+
+        function dropRegisterLinks(item) {
+          item.querySelectorAll('a.book-tour-register, a[data-ga-event="register_click"]').forEach(function (link) {
+            link.remove();
+          });
+        }
+
+        /* Calendar day in Oakland. Toronto shares that date for these talks. */
+        function calendarStamp(timeZone) {
+          var parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: timeZone,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).formatToParts(new Date());
+          var got = {};
+          parts.forEach(function (part) { got[part.type] = part.value; });
+          return (+got.year) * 10000 + (+got.month) * 100 + (+got.day);
+        }
+
+        var today;
+        try {
+          today = calendarStamp('America/Los_Angeles');
+        } catch (err) {
+          var now = new Date();
+          today = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+        }
+
         upcoming.querySelectorAll('[data-event-date]').forEach(function (item) {
           var parts = item.getAttribute('data-event-date').split('-');
           var stamp = (+parts[0]) * 10000 + (+parts[1]) * 100 + (+parts[2]);
-          if (stamp < today) past.appendChild(item);
+          if (stamp < today) {
+            dropRegisterLinks(item);
+            past.appendChild(item);
+          }
         });
+        past.querySelectorAll('[data-event-date]').forEach(dropRegisterLinks);
         if (empty) empty.hidden = upcoming.children.length > 0;
 
         /* Outbound funnel clicks. Beacon so the hit leaves with the navigation.
