@@ -428,14 +428,24 @@
 .book-tour-inner > h3 {
   margin: var(--spaceL) 0 var(--spaceS);
 }
-.book-tour-inner blockquote {
+.book-tour-inner blockquote,
+.workshop-hero blockquote {
   margin: var(--spaceL) 0;
   padding-left: var(--spaceM);
   border-left: 3px solid #aa698a;
   max-width: 68ch;
 }
-.book-tour-inner blockquote p {
+.book-tour-inner blockquote p,
+.workshop-hero blockquote p {
   margin: 0;
+}
+.workshop-hero blockquote {
+  margin: 0;
+}
+.workshop-hero blockquote p + p {
+  margin-top: var(--spaceS);
+  color: var(--textLight);
+  font-size: var(--fontSizeBodyS);
 }
 .book-tour-inner .doc-credit {
   margin-top: var(--spaceS);
@@ -453,6 +463,24 @@
 }
 .book-tour-inner li + li {
   margin-top: var(--spaceS);
+}
+.footer-links {
+  flex: 1 0 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1.1rem;
+  margin: 0 0 var(--spaceL);
+  padding: 0;
+}
+.footer-links a {
+  color: var(--textLight);
+  font-size: var(--fontSizeBodyXS);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.footer-links a:hover {
+  color: var(--accent);
 }
 .book-praise {
   padding-bottom: var(--space2XL);

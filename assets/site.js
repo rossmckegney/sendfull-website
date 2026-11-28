@@ -284,8 +284,81 @@
     });
   }
 
+  /* Homepage section links. Matches the original nav: the link for the
+     section in the middle of the viewport is marked aria-current, and
+     the logo is active only at the top. Other pages highlight Contact
+     when that is the current URL. */
+  function initNavCurrent() {
+    var links = Array.prototype.slice.call(
+      document.querySelectorAll('._navLink_vtju4_59, ._mobileNavLink_vtju4_156')
+    );
+    var logo = document.querySelector('._logo_vtju4_27');
+    if (!links.length) return;
+
+    function norm(href) {
+      var u = new URL(href, location.origin);
+      var path = u.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+      if (path === '/') return u.hash ? '/#' + u.hash.replace(/^#/, '') : '/';
+      return path;
+    }
+
+    function apply(key) {
+      links.forEach(function (a) {
+        if (key !== '/' && norm(a.getAttribute('href')) === key) {
+          a.setAttribute('aria-current', 'page');
+        } else {
+          a.removeAttribute('aria-current');
+        }
+      });
+      if (logo) {
+        if (key === '/') logo.setAttribute('data-active', 'true');
+        else logo.removeAttribute('data-active');
+      }
+    }
+
+    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+    var home = path === '/';
+
+    if (!home) {
+      apply(norm(location.href));
+      return;
+    }
+
+    var map = [
+      ['intro', '/'],
+      ['about', '/#about'],
+      ['offerings', '/#offerings'],
+      ['newsletter', '/#newsletter']
+    ];
+    var sections = map
+      .map(function (pair) {
+        return { el: document.getElementById(pair[0]), key: pair[1] };
+      })
+      .filter(function (s) { return s.el; });
+
+    apply(location.hash ? '/#' + location.hash.replace(/^#/, '') : '/');
+
+    if (!sections.length || !('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(function () {
+      var bandTop = window.innerHeight * 0.3;
+      var bandBottom = window.innerHeight * 0.7;
+      var hits = sections.filter(function (s) {
+        var r = s.el.getBoundingClientRect();
+        return r.bottom > bandTop && r.top < bandBottom;
+      });
+      hits.sort(function (a, b) {
+        return a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top;
+      });
+      if (hits.length) apply(hits[0].key);
+    }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+
+    sections.forEach(function (s) { observer.observe(s.el); });
+  }
+
   function init() {
     initMobileNav();
+    initNavCurrent();
     initScrollReveal();
     initHeroWords();
     initScrollIndicator();
