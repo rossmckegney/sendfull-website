@@ -2446,6 +2446,9 @@ fieldset.q-options {
 .rec p {
   margin-top: var(--sp-3);
 }
+.next-steps > p {
+  margin: var(--sp-3) 0 0;
+}
 .next-list {
   list-style: none;
   display: grid;

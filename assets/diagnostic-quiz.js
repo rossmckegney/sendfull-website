@@ -929,10 +929,10 @@
 
       '<div class="card diag-card next-steps">' +
       '<h2 class="h3">Next</h2>' +
+      '<p>The workshop is the next step. Two hours for 5 to 8 senior leaders. You diagnose, then sequence the work.</p>' +
       '<ul class="next-list">' +
-      '<li><a class="textlink" href="/contact">Book a call</a></li>' +
-      '<li><a class="textlink" href="/workshop">Strategy-First AI Workshop</a>' +
-      '<span class="muted">Two-hour executive engagement</span></li>' +
+      '<li><a class="textlink" href="/workshop">AI Automation Workshop</a></li>' +
+      '<li><a class="textlink" href="/book-a-call" data-ga-event="book_call_click">Book a call</a></li>' +
       '<li><a class="textlink" href="https://rosenfeldmedia.com/books/what-your-machines-should-do/" target="_blank" rel="noreferrer">What Your Machines Should Do</a></li>' +
       '</ul>' +
       '<div class="result-actions">' +

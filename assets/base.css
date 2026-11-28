@@ -425,6 +425,52 @@
 .book-tour-register {
   margin-top: var(--spaceS);
 }
+.offer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spaceM);
+  margin-top: var(--spaceM);
+}
+.offer-card {
+  background: #FFFBF7;
+  border: 1px solid #C4A0B0;
+  border-radius: 16px;
+  padding: var(--spaceL);
+  text-align: left;
+}
+.offer-card h2,
+.offer-card h3 {
+  margin: 0 0 var(--spaceS);
+}
+.offer-card p,
+.offer-card li {
+  margin: 0;
+}
+.offer-card li + li {
+  margin-top: var(--spaceS);
+}
+.offer-card ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spaceM);
+  align-items: center;
+  margin-top: var(--spaceL);
+}
+.matrix-shot {
+  width: min(100%, 36rem);
+  height: auto;
+  display: block;
+  margin: var(--spaceL) 0 0;
+}
+@media (max-width: 696px) {
+  .offer-grid {
+    grid-template-columns: 1fr;
+  }
+}
 .book-tour-inner > h3 {
   margin: var(--spaceL) 0 var(--spaceS);
 }
