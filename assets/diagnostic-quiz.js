@@ -437,7 +437,7 @@
   };
   var savedSubmission = false;
 
-  var panelEl, stageEl, barExtraEl;
+  var panelEl, stageEl, barExtraEl, progressSlotEl;
 
   /* ============================================================
      ANALYTICS + RESULTS EMAIL
@@ -577,12 +577,13 @@
   }
   /* ---------- top bar ---------- */
   function renderBar() {
+    if (progressSlotEl) progressSlotEl.innerHTML = '';
     if (state.phase === 'questions') {
       var q = QUESTIONS[state.qIndex];
       var n = state.qIndex + 1;
       var pct = Math.round((n / TOTAL_QUESTIONS) * 100);
       var label = 'Question ' + n + ' of ' + TOTAL_QUESTIONS;
-      barExtraEl.innerHTML =
+      var progressHtml =
         '<div class="diag-progress">' +
         '<div class="diag-progress-meta">' +
         '<span class="progress-label">' + label + '</span>' +
@@ -590,12 +591,14 @@
         '</div>' +
         '<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="' + TOTAL_QUESTIONS +
         '" aria-valuenow="' + n + '" aria-valuetext="' + label + ', ' + esc(SECTIONS[q.section].name) + '">' +
-        '<div class="progress-fill"></div></div></div>' + savedResultsLink();
-      bindSavedResults();
-      var fill = barExtraEl.querySelector('.progress-fill');
+        '<div class="progress-fill"></div></div></div>';
+      var host = progressSlotEl || barExtraEl;
+      host.innerHTML = progressHtml;
+      var fill = host.querySelector('.progress-fill');
       requestAnimationFrame(function () {
-        fill.style.width = pct + '%';
+        if (fill) fill.style.width = pct + '%';
       });
+      barExtraEl.innerHTML = '<a href="/diagnostic" class="nav-link">Exit</a>';
     } else if (state.phase === 'lead') {
       barExtraEl.innerHTML =
         '<a href="/diagnostic" class="nav-link">Exit</a>' + savedResultsLink();
@@ -678,7 +681,7 @@
 
     host.innerHTML =
       '<h2 class="h2" id="diag-heading" tabindex="-1">Who you are, and which project.</h2>' +
-      '<form class="stack gap-4" style="margin-top:var(--sp-5)" novalidate id="lead-form">' +
+      '<form class="lead-form" novalidate id="lead-form">' +
       '<div class="form-grid">' +
       field('lf-name', 'Your name', 'input', f.name, 'Jane Rivera', 'name') +
       field('lf-email', 'Work email', 'input', f.email, 'jane@company.com', 'email', 'email') +
@@ -698,7 +701,7 @@
       '<a class="textlink" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.' +
       '</label>' +
       '</div>' +
-      '<div class="q-nav" style="margin-top:var(--sp-2)">' +
+      '<div class="q-nav">' +
       '<button type="button" class="q-back" id="lead-back">' + ICON.arrowLeft(16) + ' Back</button>' +
       '<button type="submit" class="btn btn-primary" id="lead-submit" disabled>See results</button>' +
       '</div>' +
@@ -836,9 +839,11 @@
     var nextLabel = 'Next';
 
     host.innerHTML =
-      '<form id="q-form">' +
+      '<form id="q-form" class="q-form">' +
+      '<div class="q-head">' +
       '<p class="q-section-tag">Section ' + q.section + ' of 3 · ' + esc(section.name) + '</p>' +
       '<h2 class="q-text" id="diag-heading" tabindex="-1">' + esc(q.text) + '</h2>' +
+      '</div>' +
       '<p class="sr-only">Choose one answer. Arrow keys move between answers.</p>' +
       '<fieldset class="q-options">' +
       '<legend class="sr-only">' + esc(q.text) + '</legend>' +
@@ -1263,6 +1268,7 @@
   function init() {
     panelEl = document.getElementById('diag-panel');
     barExtraEl = document.getElementById('diag-bar-extra');
+    progressSlotEl = document.getElementById('diag-progress-slot');
     if (!panelEl || !barExtraEl) return;
 
     /* hydrate any saved draft */

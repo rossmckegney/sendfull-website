@@ -39,7 +39,7 @@
       href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;450;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/assets/sendfull-app.css?v=10" />
+    <link rel="stylesheet" href="/assets/sendfull-app.css?v=12" />
     <title>The Automation Readiness Diagnostic · Sendfull</title>
   </head>
   <body>
@@ -68,7 +68,10 @@
       <!-- ================= STAGE ================= -->
       <main id="main-content" class="diag-stage">
         <div id="diag-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
-        <div id="diag-panel" class="diag-panel"></div>
+        <div class="diag-column">
+          <div id="diag-progress-slot" class="diag-progress-slot"></div>
+          <div id="diag-panel" class="diag-panel"></div>
+        </div>
       </main>
     </div>
 
@@ -79,7 +82,7 @@
     </noscript>
 
     <script src="/assets/matrix.js?v=6"></script>
-    <script src="/assets/diagnostic-quiz.js?v=20"></script>
+    <script src="/assets/diagnostic-quiz.js?v=21"></script>
   <script type="text/javascript">
 _linkedin_partner_id = "10418044";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
