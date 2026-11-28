@@ -325,15 +325,20 @@
   line-height: 1.3;
 }
 
-/* Shared “Book a call” closer on the marketing pages. */
-.book-call {
+/* Shared “Book a call” closer. Matches the newsletter column, not the side-nav inset. */
+._section_cvvm4_2.book-call {
+  display: flex;
+  justify-content: center;
   padding-top: var(--space2XL);
   padding-bottom: var(--space3XL);
+  padding-left: var(--spaceOuter);
+  padding-right: var(--spaceOuter);
 }
 .book-call-card {
-  max-width: 40rem;
-  margin-left: auto;
-  margin-right: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--maxWidthL);
+  margin: 0;
   padding: var(--space2XL) var(--spaceL);
   text-align: center;
   background: #FFFBF7;
@@ -347,6 +352,7 @@
   margin: 0 0 var(--spaceL);
 }
 .book-tour .book-call-card {
+  max-width: none;
   margin-top: var(--space2XL);
 }
 
