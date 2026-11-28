@@ -11,3 +11,11 @@ Do not republish Substack posts on sendfull.com. The resources page is a short g
 Do not add testimonials, client names, or case studies until Ross or Stef supplies the approved wording.
 
 Book markup uses Rosenfeld Media as the publisher, matching the book page and this site. Do not switch it to another publisher name unless Ross confirms it.
+
+## Design system
+
+New pages use one system. `assets/base.css` holds the tokens, the Gotham `@font-face` rules, and shared pieces such as the Book a call closer. `assets/index-CfsHLNlG.css` holds the layout. `assets/site.js` runs the nav. Copy the header, footer, and Book a call closer from the homepage.
+
+The one typeface is Gotham, self-hosted as `assets/gotham-*.woff2` with `font-display: swap`. Preload book (400) and medium (500). Do not add Google Fonts or a second family.
+
+Page-specific layout that cannot live in the homepage bundle, such as the diagnostic quiz, goes in `assets/sendfull-app.css` inside `@layer product`, so it cannot override the shared nav, type, or buttons.

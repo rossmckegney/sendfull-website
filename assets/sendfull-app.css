@@ -1,3 +1,4 @@
+@layer product {
 /* =================================================================
    Automation Readiness Diagnostic — design system
    Visual language matched to sendfull.com:
@@ -43,8 +44,8 @@
   --risk-good: oklch(74% 0.15 158);
 
   /* type */
-  --font-display: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: Gotham, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: Gotham, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* spacing scale */
   --sp-1: 4px;
@@ -87,8 +88,8 @@ body {
   background: var(--bg);
   color: var(--text-body);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.62;
+  font-size: var(--fontSizeBodyM);
+  line-height: var(--lineHeightBody);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: 'cv11', 'ss01';
@@ -121,6 +122,11 @@ a {
   text-decoration: none;
 }
 
+main ul,
+main ol {
+  padding-left: 1.2em;
+}
+
 ::selection {
   background: var(--accent);
   color: white;
@@ -147,23 +153,23 @@ h4 {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(2.15rem, 7vw, 5.6rem);
-  line-height: 1.03;
-  letter-spacing: -0.034em;
+  font-weight: var(--fontWeightBold);
+  font-size: var(--fontSizeH1);
+  line-height: var(--lineHeightTitle);
+  letter-spacing: 0;
   color: var(--text);
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
 .h1 {
-  font-size: clamp(2.1rem, 4.3vw, 3.4rem);
+  font-size: var(--fontSizeH2);
 }
 .h2 {
-  font-size: clamp(1.6rem, 3vw, 2.35rem);
+  font-size: var(--fontSizeH3);
 }
 .h3 {
-  font-size: clamp(1.2rem, 1.7vw, 1.4rem);
+  font-size: var(--fontSizeH4);
 }
 
 .lead {
@@ -175,7 +181,7 @@ h4 {
 .eyebrow {
   font-family: var(--font-display);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: var(--fontWeightMedium);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent-bright);
@@ -273,10 +279,10 @@ h4 {
   gap: var(--sp-2);
   height: 3.5rem;
   padding: 0 var(--sp-6);
-  border-radius: 999px;
+  border-radius: 0;
   font-family: var(--font-display);
-  font-size: 1.02rem;
-  font-weight: 600;
+  font-size: var(--fontSizeBodyS);
+  font-weight: var(--fontWeightMedium);
   letter-spacing: -0.01em;
   white-space: nowrap;
   transition:
@@ -290,18 +296,25 @@ h4 {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: white;
-  box-shadow:
-    0 0 0 1px oklch(100% 0 0 / 0.06) inset,
-    0 12px 40px -14px var(--accent-glow);
+  background: transparent;
+  color: #fff;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+  isolation: isolate;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #2E4081;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
 }
 .btn-primary:hover {
-  background: var(--accent-bright);
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 0 1px oklch(100% 0 0 / 0.08) inset,
-    0 18px 50px -14px var(--accent-glow);
+  background: transparent;
+  transform: scale(1.03);
+  box-shadow: none;
 }
 
 .btn-ghost {
@@ -392,15 +405,15 @@ h4 {
 
 /* ---------- cards ---------- */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  background: #FFFBF7;
+  border: 1px solid #C4A0B0;
+  border-radius: 16px;
   padding: var(--sp-6);
 }
 .card-glass {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  background: #FFFBF7;
+  border: 1px solid #C4A0B0;
+  border-radius: 16px;
 }
 
 /* ================================================================
@@ -1543,9 +1556,9 @@ h4 {
   }
 }
 .agenda-day {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  background: #FFFBF7;
+  border: 1px solid #C4A0B0;
+  border-radius: 16px;
   padding: var(--sp-6);
 }
 .agenda-daytag {
@@ -1562,6 +1575,7 @@ h4 {
   flex-direction: column;
   gap: var(--sp-4);
   margin-top: var(--sp-4);
+  padding-left: 0;
 }
 .agenda-list li {
   display: flex;
@@ -2253,6 +2267,7 @@ h4 {
   display: none;
   margin: 0;
 }
+.diag-bar .brand { display: none; }
 .diag-bar-extra {
   display: flex;
   align-items: center;
@@ -2489,4 +2504,6 @@ fieldset.q-options {
   .rec {
     break-inside: avoid;
   }
+}
+
 }

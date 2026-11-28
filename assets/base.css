@@ -1,4 +1,4 @@
-@layer theme, base, components, layout;
+@layer theme, base, product, components, layout;
 
 @layer theme {
   :root {
@@ -185,13 +185,6 @@
     font-style: italic;
   }
 
-  @font-face {
-    font-family: IPA Gothic;
-    font-weight: 400;
-    src: url(/assets/ipa-gothic-DimHCOud.woff2) format('woff2');
-    font-display: swap;
-    font-style: normal;
-  }
 }
 
 @layer base {
@@ -460,6 +453,12 @@
 }
 .book-tour-inner li + li {
   margin-top: var(--spaceS);
+}
+@media (max-width: 696px) {
+  body.sf-product main._section_cvvm4_2,
+  body.sf-product .diag._section_cvvm4_2 {
+    padding-top: calc(var(--spaceOuter) + 4.5rem);
+  }
 }
 @media (max-width: 696px) {
   .book-tour {
