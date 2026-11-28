@@ -18,6 +18,11 @@ Sendfull helps product teams decide where automation fits, and where it does not
 - https://www.sendfull.com/guides/human-in-the-loop/ : Human-in-the-loop and human-on-the-loop.
 - https://www.sendfull.com/guides/cognitive-offloading/ : When a tool expands thinking, and when it replaces it.
 - https://www.sendfull.com/guides/ai-adoption-mistakes/ : The Automation Strategy Gap and the full automation fallacy.
+- https://www.sendfull.com/guides/what-ai-cant-automate/ : Tacit knowledge resists automation.
+- https://www.sendfull.com/guides/ai-agent-oversight/ : Oversight gets more critical as agents improve.
+- https://www.sendfull.com/guides/synthetic-users/ : Synthetic users return an average.
+- https://www.sendfull.com/guides/cognitive-traps-of-automation/ : The substitution myth.
+- https://www.sendfull.com/guides/sociotechnical-systems/ : People and technology, designed together.
 - https://www.sendfull.com/glossary/ : Short definitions.
 - https://www.sendfull.com/faq/ : Short answers
 - https://www.sendfull.com/book-tour/ : Talks
