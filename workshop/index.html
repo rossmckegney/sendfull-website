@@ -1,6 +1,36 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F1EA" />
+    <meta name="color-scheme" content="light dark" />
+
+    <title>AI Automation Workshop | Sendfull</title>
+    <meta name="description" content="A two-hour workshop for 5 to 8 senior leaders. Diagnose where automation fits, then sequence the work." />
+    <meta name="author" content="Sendfull" />
+    <link rel="canonical" href="https://www.sendfull.com/workshop/" />
+    <meta property="og:image" content="https://www.sendfull.com/social-image.png" />
+    <meta property="og:image:alt" content="Banner for the site" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:title" content="AI Automation Workshop | Sendfull" />
+    <meta property="og:site_name" content="Sendfull" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.sendfull.com/workshop/" />
+    <meta property="og:description" content="A two-hour workshop for 5 to 8 senior leaders. Diagnose where automation fits, then sequence the work." />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:description" content="A two-hour workshop for 5 to 8 senior leaders. Diagnose where automation fits, then sequence the work." />
+    <meta property="twitter:title" content="AI Automation Workshop | Sendfull" />
+    <meta property="twitter:image" content="https://www.sendfull.com/social-image.png" />
+
+    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png?v=3" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180" />
+    <link rel="manifest" href="/manifest.json?v=3" />
+
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5BM6XJ7WQD"></script>
     <script>
@@ -9,44 +39,28 @@
       gtag('js', new Date());
       gtag('config', 'G-5BM6XJ7WQD');
     </script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F6F1EA" />
-    <meta name="color-scheme" content="light" />
-    <meta
-      name="description"
-      content="A two-hour workshop for 5 to 8 senior leaders. Diagnose where automation fits, then sequence the work."
-    />
-    <link rel="canonical" href="https://www.sendfull.com/workshop/" />
-    <meta property="og:title" content="Strategy-First AI Workshop · Sendfull" />
-    <meta property="og:description" content="A two-hour workshop for 5 to 8 senior leaders. Diagnose where automation fits, then sequence the work." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.sendfull.com/workshop/" />
-    <meta property="og:site_name" content="Sendfull" />
-    <meta property="og:image" content="https://www.sendfull.com/social-image.png" />
-    <meta property="og:image:alt" content="Banner for the site" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="675" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Strategy-First AI Workshop · Sendfull" />
-    <meta name="twitter:description" content="A two-hour workshop for 5 to 8 senior leaders. Diagnose where automation fits, then sequence the work." />
-    <meta name="twitter:image" content="https://www.sendfull.com/social-image.png" />
-    <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32" />
-    <link rel="icon" href="/favicon-16.png?v=3" type="image/png" sizes="16x16" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" sizes="180x180" />
-    <link rel="manifest" href="/manifest.json?v=3" />
+
     <link rel="preload" href="/assets/gotham-book-Bnaws0Ef.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/gotham-medium-0VT3RO8I.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/base.css?v=15" />
+    <link rel="stylesheet" href="/assets/base.css?v=16" />
     <link rel="stylesheet" href="/assets/index-CfsHLNlG.css" />
-    <link rel="stylesheet" href="/assets/sendfull-app.css?v=15" />
-    <title>Strategy-First AI Workshop · Sendfull</title>
+
+    <script src="/assets/site.js?v=7" defer></script>
   </head>
-  <body class="sf-product" data-theme="light">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
-    <!-- ================= NAV ================= -->
+  <body data-theme="light">
+    <script>
+      (function() {
+        var theme = localStorage.getItem('theme') || 'light';
+        document.body.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#1D2758' : '#F6F1EA';
+        var scheme = document.querySelector('meta[name="color-scheme"]');
+        if (scheme) scheme.content = theme === 'light' ? 'light dark' : 'dark light';
+      })();
+    </script>
+
+    <a class="_hidden_1mhmf_2 _skip_j3vhn_12" data-show-on-focus="true" href="#main-content">Skip to main content</a>
+
     <header class="_navbar_vtju4_2">
       <a href="/" class="_logo_vtju4_27" aria-label="Sendfull, The Automation Experts" data-navbar-item>
         <svg aria-hidden="true" class="_monogram_1quoj_2" width="36" height="36" viewBox="0 0 526 386">
@@ -104,134 +118,67 @@
       </nav>
     </header>
 
-    <main id="main-content" class="_section_cvvm4_2">
-    <header class="hero workshop-hero">
-      <div class="ambient">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="grid-veil"></div>
-      </div>
-      <div class="container hero-inner">
-        <div class="stack gap-5">
-          <span class="eyebrow rise-in" style="--rise-delay: 0.08s">Strategy-First AI Workshop</span>
-          <h1 class="display rise-in" style="max-width: 16ch; --rise-delay: 0.19s">
-            Diagnose, then sequence.
-          </h1>
-          <p class="lead measure rise-in" style="--rise-delay: 0.30s">
-            A two-hour workshop for 5 to 8 senior leaders. You decide where automation fits,
-            then place each initiative on the Autonomy Decision Matrix.
-          </p>
-          <p class="muted measure">
-            Stef Hutka defines the Automation Strategy Gap as the misalignment between an organization’s automation aspirations and the realities of what is required for successful implementation.
-            The matrix asks whether you could, and whether you should.
-            <a href="https://sendfull.substack.com/p/ep-107-the-automation-strategy-gap" data-ga-event="substack_click">The gap</a>
-            and
-            <a href="https://sendfull.substack.com/p/ep-100-the-newsletter-provides" data-ga-event="substack_click">the two questions</a>.
-          </p>
-          <blockquote>
-            <p>“In this timely guide for product leaders, Hutka shows that the shortest path to choosing what to automate is the most intentional one.”</p>
-            <p>Kimberley Peter, Director of Design Research + Activation, RBC, and co-founder of The Banking on Impact Project</p>
-          </blockquote>
-          <blockquote>
-            <p>“Automation is on leaders’ minds today, but many organizations are reacting to hype rather than strategic intent. What Your Machines Should Do is a timely and practical antidote to AI FOMO. It doesn’t just explain how to automate, but what to automate and why so your organization can create long-term value while furthering human goals.”</p>
-            <p>Jorge Arango, Co-founder, Unfinishe_, and author of Living in Information and Duly Noted</p>
-          </blockquote>
-          <div class="hero-cta-row rise-in" style="--rise-delay: 0.41s">
-            <a href="/contact" class="btn btn-primary btn-lg">
-              Book a call
-              <svg class="btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
-            </a>
+    <main id="main-content" class="_container_j3vhn_2" tabindex="-1">
+      <article class="book-tour _section_cvvm4_2">
+        <div class="book-tour-inner">
+          <h1 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="2">AI Automation Workshop</h1>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="l">Two hours for 5 to 8 senior leaders. You decide where automation fits, then sequence the work.</p>
+          <div class="page-actions">
+            <a class="_button_7hj7f_2" href="/book-a-call" data-ga-event="book_call_click"><span class="_text_7hj7f_132">Book a call</span></a>
           </div>
-          <div class="hero-meta rise-in" style="--rise-delay: 0.52s">
-            <span><i class="dot"></i> Two hours</span>
-            <span><i class="dot"></i> 5 to 8 senior leaders</span>
-            <span><i class="dot"></i> Stefanie Hutka</span>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">Stefanie Hutka. On-site or off-site. In person preferred.</p>
+
+          <section class="offer-card" aria-labelledby="start-diagnostic">
+            <h2 id="start-diagnostic" class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4">Start with the diagnostic</h2>
+            <p class="_text_13dm1_2" data-size="m">The diagnostic is the free first step before this workshop. Fifteen questions, about eight minutes. It places one initiative on the Autonomy Decision Matrix: Assist, Automate, Hold, or Question.</p>
+            <div class="page-actions">
+              <a class="_button_7hj7f_2" href="/diagnostic"><span class="_text_7hj7f_132">Take the diagnostic</span></a>
+            </div>
+          </section>
+
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4">What you get</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">You leave with a 12-month plan for what to accelerate, slow, repurpose, or stop, the risk register, and a one-page story for the board, investors, and all-hands.</p>
+          <div class="offer-grid">
+            <section class="offer-card">
+              <h3 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="5">Diagnose</h3>
+              <ul>
+                <li><strong>Automation Strategy Gap.</strong> Where the organization sits between automation aspiration and execution reality, and the signals that put it there.</li>
+                <li><strong>Iceberg Model.</strong> The mental models driving current AI decisions.</li>
+                <li><strong>Strategy Choice Cascade.</strong> Where you play and how you win, then each initiative checked against those choices.</li>
+                <li><strong>Automation Choice Check.</strong> A completed check for each major AI initiative in flight, anchored to the Strategy Choice Cascade.</li>
+              </ul>
+            </section>
+            <section class="offer-card">
+              <h3 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="5">Sequence</h3>
+              <ul>
+                <li><strong>Autonomy Decision Matrix.</strong> Every initiative plotted into Hold, Question, Assist, or Automate.</li>
+                <li><strong>Climb high, sleep low.</strong> The rollout sequenced toward your automation North Star.</li>
+                <li><strong>Pre-mortem.</strong> A structured pre-mortem of the highest-priority initiative. It surfaces the risks and assigns mitigation owners.</li>
+                <li><strong>Roadmap, risk register, and executive narrative.</strong> The plan, the register, and the one-page story.</li>
+              </ul>
+            </section>
           </div>
+
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4">How it works</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">Stef Hutka defines the Automation Strategy Gap as the misalignment between an organization’s automation aspirations and the realities of what is required for successful implementation. The matrix asks whether you could, and whether you should. <a class="_link_1h1qj_2" href="https://sendfull.substack.com/p/ep-107-the-automation-strategy-gap" data-ga-event="substack_click">The gap</a> and <a class="_link_1h1qj_2" href="https://sendfull.substack.com/p/ep-100-the-newsletter-provides" data-ga-event="substack_click">the two questions</a>.</p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">Two hours. Diagnose, then sequence. On-site or off-site. In person preferred.</p>
+
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4">Who it’s for</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">5 to 8 senior leaders on a product team choosing what a machine should take on.</p>
+
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4">What others have said</h2>
+          <blockquote><p class="_text_13dm1_2" data-size="m">“In this timely guide for product leaders, Hutka shows that the shortest path to choosing what to automate is the most intentional one.”</p></blockquote>
+          <p class="_text_13dm1_2 doc-credit" data-size="s">Kimberley Peter<br />Director of Design Research + Activation, RBC, and co-founder of The Banking on Impact Project</p>
+          <blockquote><p class="_text_13dm1_2" data-size="m">“Automation is on leaders’ minds today, but many organizations are reacting to hype rather than strategic intent. What Your Machines Should Do is a timely and practical antidote to AI FOMO. It doesn’t just explain how to automate, but what to automate and why so your organization can create long-term value while furthering human goals.”</p></blockquote>
+          <p class="_text_13dm1_2 doc-credit" data-size="s">Jorge Arango<br />Co-founder, Unfinishe_, and author of Living in Information and Duly Noted</p>
+
+          <section class="book-call-card" aria-labelledby="book-call-heading">
+            <h2 id="book-call-heading" class="_heading_e2qtd_2" data-align="center" data-weight="medium" data-level="4">Book a call</h2>
+            <p class="_text_13dm1_2" data-align="center" data-size="m">A 30-minute scoping call.</p>
+            <a class="_button_7hj7f_2" href="/book-a-call" data-ga-event="book_call_click"><span class="_text_7hj7f_132">Book a call</span></a>
+          </section>
         </div>
-      </div>
-    </header>
-
-    <section class="section">
-      <div class="container">
-        <div class="reveal section-head">
-          <span class="eyebrow">The two hours</span>
-          <h2 class="h1" style="margin-top: 12px">The frameworks in the room.</h2>
-        </div>
-
-        <div class="agenda" style="margin-top: var(--sp-6)">
-          <div class="reveal agenda-day">
-            <span class="agenda-daytag">Diagnose</span>
-            <ul class="agenda-list">
-              <li>
-                <div>
-                  <strong>Automation Strategy Gap</strong>
-                  <p class="muted">Shows where the organization sits between automation aspiration and execution reality, and the signals that put it there.</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Iceberg Model</strong>
-                  <p class="muted">Surfaces the mental models driving current AI decisions.</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Strategy Choice Cascade</strong>
-                  <p class="muted">Aligns the team on where you play and how you win, then checks each initiative against those choices.</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Automation Choice Check</strong>
-                  <p class="muted">A completed check for each major AI initiative in flight, anchored to the Strategy Choice Cascade.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-          <div class="reveal agenda-day" style="--reveal-delay: 0.1s">
-            <span class="agenda-daytag">Sequence</span>
-            <ul class="agenda-list">
-              <li>
-                <div>
-                  <strong>Autonomy Decision Matrix</strong>
-                  <p class="muted">Plots every initiative into Hold, Question, Assist, or Automate.</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Climb high, sleep low</strong>
-                  <p class="muted">Sequences the rollout toward your automation North Star.</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Pre-mortem</strong>
-                  <p class="muted">A structured pre-mortem of the highest-priority initiative. It surfaces the risks and assigns mitigation owners.</p>
-                </div>
-              </li>
-              <li>
-                <div>
-                  <strong>Roadmap, risk register, and executive narrative</strong>
-                  <p class="muted">You leave with a 12-month plan for what to accelerate, slow, repurpose, or stop, the risk register, and a one-page story for the board, investors, and all-hands.</p>
-                </div>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <p class="muted" style="margin-top: var(--sp-5)">On-site or off-site. In person preferred.</p>
-      <div class="book-call-card">
-        <h2 id="book-call-heading" class="_heading_e2qtd_2" data-align="center" data-weight="medium" data-level="3">Book a call</h2>
-        <p class="_text_13dm1_2" data-align="center" data-size="m">A 30-minute scoping call.</p>
-        <a class="_button_7hj7f_2" href="/book-a-call" data-ga-event="book_call_click"><span class="_text_7hj7f_132">Book a call</span></a>
-      </div>
-      </div>
-    </section>
-
-    </main>
-
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="_footer_zcznm_2">
+        <footer class="_footer_zcznm_2">
       <nav class="footer-links" aria-label="Pages">
         <a href="/about">About</a>
         <a href="/diagnostic">Diagnostic</a>
@@ -252,14 +199,13 @@
         <a href="/book-a-call" data-ga-event="book_call_click">Book a call</a>
       </nav>
 
-      <span class="_text_13dm1_2" data-align="center" data-size="s" data-weight="auto">
-        <span class="_date_zcznm_21">© 2026 Sendfull — </span><a class="_link_1h1qj_2 _link_zcznm_16" data-secondary="true" href="mailto:hello@sendfull.com">hello@sendfull.com</a><br />
-        <span class="_madeWith_zcznm_26">Made with <span class="_heart_zcznm_31">🩷</span> in Oakland &amp; Toronto</span>
-      </span>
-    </footer>
-
-    <script src="/assets/site.js?v=7" defer></script>
-    <script src="/assets/reveal.js?v=4"></script>
+          <span class="_text_13dm1_2" data-align="center" data-size="s" data-weight="auto">
+            <span class="_date_zcznm_21">© 2026 Sendfull — </span><a class="_link_1h1qj_2 _link_zcznm_16" data-secondary="true" href="mailto:hello@sendfull.com">hello@sendfull.com</a><br />
+            <span class="_madeWith_zcznm_26">Made with <span class="_heart_zcznm_31">🩷</span> in Oakland &amp; Toronto</span>
+          </span>
+        </footer>
+      </article>
+    </main>
   <script type="text/javascript">
 _linkedin_partner_id = "10418044";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
