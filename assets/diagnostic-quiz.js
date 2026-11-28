@@ -190,42 +190,42 @@
   var QUADRANTS = {
     hold: {
       key: 'hold', name: 'Hold', cell: 'bl', color: 'var(--q-hold)',
-      glow: 'oklch(66% 0.04 280 / 0.28)',
-      headline: 'Neither the value nor the capability case is established yet.',
-      summary: "You can't responsibly invest further until one of them shifts. That's not a failure — it's the diagnostic doing its job before you spend.",
+      glow: '#AA698A33',
+      headline: 'Value and capability are both still open.',
+      summary: 'Not enough to invest further until one of those changes.',
     },
     question: {
       key: 'question', name: 'Question', cell: 'br', color: 'var(--q-question)',
-      glow: 'oklch(78% 0.135 78 / 0.26)',
-      headline: 'You could automate — but the value case isn’t there.',
-      summary: 'Your capability is real. It just isn’t reinforcing how you’ve chosen to win. The opportunity is to repurpose it against a higher-value problem.',
+      glow: '#C4A05A33',
+      headline: 'You could automate this. The value is not there.',
+      summary: 'The capability is real. It is not aimed at how you win.',
     },
     assist: {
       key: 'assist', name: 'Assist', cell: 'tl', color: 'var(--q-assist)',
-      glow: 'oklch(74% 0.12 215 / 0.28)',
-      headline: 'High value, capability still maturing.',
-      summary: 'This is worth doing — and the responsible path is a Human-in-the-Loop system you build toward full automation as the technology proves out.',
+      glow: '#3E6F8A33',
+      headline: 'High value. Capability still catching up.',
+      summary: 'Worth doing with a person in the loop, and more automation only as the technology proves out.',
     },
     automate: {
       key: 'automate', name: 'Automate', cell: 'tr', color: 'var(--q-automate)',
-      glow: 'oklch(67% 0.2 291 / 0.4)',
-      headline: 'High value, high capability.',
-      summary: 'You can responsibly move toward Human-on-the-Loop — provided your strategy and oversight are as mature as your technology.',
+      glow: '#2E408133',
+      headline: 'High value and high capability.',
+      summary: 'You can move toward human-on-the-loop if the strategy and the oversight match the technology.',
     },
   };
 
   var RISK_BANDS = {
     intentional: {
       key: 'intentional', label: 'Intentional', range: '15–20', color: 'var(--risk-good)',
-      summary: 'You’re approaching automation as a deliberate strategic choice, with shared language between leadership and teams.',
+      summary: 'Deliberate. Leadership and the team share a realistic picture.',
     },
     atrisk: {
       key: 'atrisk', label: 'At risk', range: '8–14', color: 'var(--risk-mid)',
-      summary: 'You have pockets of intentionality, but enough reactive signals that you’re vulnerable to the Strategy Gap pattern. Drift compounds.',
+      summary: 'Some of this is deliberate, and enough is reactive that it can drift.',
     },
     deepgap: {
       key: 'deepgap', label: 'Deep in the Strategy Gap', range: '0–7', color: 'var(--risk-deep)',
-      summary: 'The conditions for project failure are present: reactive vision, vague metrics, disconnected execution. Slow down before you spend more.',
+      summary: 'Reactive goal, vague metrics, execution not tied to the goal. Slow down before you spend more.',
     },
   };
 
@@ -238,80 +238,34 @@
      numbers are omitted rather than guessed. */
   var RECOMMENDATIONS = {
     hold: {
-      chapter: 'What Your Machines Should Do', title: 'Revisit system purpose before you invest',
-      body: 'There’s no capability or value signal strong enough to act on yet — see What Your Machines Should Do, then watch this space and re-take the diagnostic in 90 days.',
+      chapter: 'What Your Machines Should Do', title: 'Revisit why this system exists before you invest',
+      body: 'Not enough signal to act yet. Read What Your Machines Should Do, then retake this in 90 days.',
       workshopFit: 'low',
     },
     question: {
       chapter: 'What Your Machines Should Do', title: 'Run an Automation Choice Check',
-      body: 'Your capability is real — it’s just not reinforcing your strategy. Run an Automation Choice Check to point that capability at a problem that actually moves how you win.',
+      body: 'Point this capability at a problem that changes how you win.',
       workshopFit: 'medium',
     },
     'assist-high': {
-      chapter: 'Intuition Building Sprint', title: 'Build shared intuition before you add capability',
-      body: 'The value is there, but your Strategy Gap signals are loud. Run an Intuition Building Sprint with your team, then sequence the rollout using the matrix before adding more capability.',
+      chapter: 'Intuition Building Sprint', title: 'Build a shared picture before you add capability',
+      body: 'The value is there and the strategy signals are weak. Run an Intuition Building Sprint, then sequence the rollout.',
       workshopFit: 'high',
     },
     'assist-low': {
-      chapter: 'What Your Machines Should Do', title: 'Design your Human-in-the-Loop handoffs',
-      body: 'You’re intentional enough to move forward with HITL design. Use the Cognitive Allocation Model to design the handoffs between human judgment and automated steps.',
+      chapter: 'What Your Machines Should Do', title: 'Design the human-in-the-loop handoffs',
+      body: 'Intentional enough to move. Use the Cognitive Allocation Model to decide which steps stay human.',
       workshopFit: 'medium',
     },
     'automate-high': {
-      chapter: 'Strategy-First AI Workshop', title: 'Pause and run a Pre-Mortem before you scale',
-      body: 'Your capability is ahead of your intentionality — the most dangerous place to be. Pause and run a Pre-Mortem and the Strategy-First AI Workshop before you scale this initiative.',
+      chapter: 'Strategy-First AI Workshop', title: 'Run a premortem before you scale',
+      body: 'Capability is ahead of the strategy. Pause, run a premortem, and do the workshop before this gets bigger.',
       workshopFit: 'critical',
     },
     'automate-low': {
-      chapter: 'Chapter 10 · Evaluating Automated Systems', title: 'Build your evaluation framework before launch',
-      body: 'You’re both capable and intentional. Before launch, build your evaluation framework — define the operating envelope, success criteria, and tolerance bands. Chapter 10 of What Your Machines Should Do is Evaluating Automated Systems.',
+      chapter: 'Chapter 10 · Evaluating Automated Systems', title: 'Set the evaluation framework before launch',
+      body: 'Capable and intentional. Define the operating envelope, success criteria, and tolerance bands. See chapter 10.',
       workshopFit: 'medium',
-    },
-  };
-
-  var THROUGHLINE = {
-    hold: {
-      nowState: 'An initiative without a proven value or capability case.',
-      goalState: 'A portfolio of AI bets that each reinforce how you win.',
-      bridge: 'The climb runs through validating value or capability first. The Strategy-First AI Workshop gives you the Choice Cascade and matrix to know which one to chase — and which initiatives to stop funding now.',
-    },
-    question: {
-      nowState: 'A capability that works, aimed at a problem that doesn’t matter enough.',
-      goalState: 'That same capability redeployed against a strategy-critical problem.',
-      bridge: 'The Strategy-First AI Workshop runs an Automation Choice Check across every live initiative, so your capability gets pointed where it compounds your advantage instead of your busywork.',
-    },
-    assist: {
-      nowState: 'A high-value initiative running ahead of proven capability.',
-      goalState: 'A sequenced path from Human-in-the-Loop to responsible full automation.',
-      bridge: 'The Strategy-First AI Workshop sequences that climb — “climb high, sleep low” — so you add autonomy in the right order, with the situational-awareness handoffs designed before, not after.',
-    },
-    automate: {
-      nowState: 'Capability and value both real — and scaling pressure building.',
-      goalState: 'A scaled automation your board, your team, and your customers all trust.',
-      bridge: 'The Strategy-First AI Workshop pressure-tests that scale-up: a pre-mortem, a risk register with named owners, and a one-page executive narrative — before the initiative is too big to slow down.',
-    },
-  };
-
-  var FIT_COPY = {
-    critical: {
-      badge: 'Your recommended next step',
-      title: 'This is the exact result the Strategy-First AI Workshop exists for.',
-      body: 'Your capability is running ahead of your strategy. The workshop pauses the initiative, runs the pre-mortem, and rebuilds the throughline before you scale something you can’t easily slow down.',
-    },
-    high: {
-      badge: 'Strongly recommended',
-      title: 'Close the Strategy Gap before you add capability.',
-      body: 'The value is real — your risk signals are loud. The Strategy-First AI Workshop builds the shared language and sequenced rollout your team is missing.',
-    },
-    medium: {
-      badge: 'A strong next move',
-      title: 'Bring the matrix to your leadership team.',
-      body: 'The Strategy-First AI Workshop plots every live initiative on this matrix together — so the call you just made for one initiative becomes a portfolio strategy.',
-    },
-    low: {
-      badge: 'When you’re ready',
-      title: 'Keep the Strategy-First AI Workshop on your radar.',
-      body: 'You’re early. When a real value or capability case emerges, the workshop is how you turn it into a sequenced, board-ready plan.',
     },
   };
 
@@ -341,7 +295,12 @@
     return 'deepgap';
   }
   function getRecommendationKey(quadrant, riskScore) {
-    var highRisk = riskScore >= 8;
+    /* Section 1 points go up as the approach gets more intentional
+       (15–20 intentional, 8–14 at risk, 0–7 deep gap). An earlier
+       check used `riskScore >= 8`, which sent intentional teams the
+       "strategy is behind" advice and deep-gap teams the "you are
+       intentional" advice. Risky advice applies below 15. */
+    var highRisk = riskScore < 15;
     if (quadrant === 'hold') return 'hold';
     if (quadrant === 'question') return 'question';
     if (quadrant === 'assist') return highRisk ? 'assist-high' : 'assist-low';
@@ -414,6 +373,10 @@
   function listSubmissions() {
     return readLS(SUBMISSIONS_KEY, []);
   }
+  function latestSubmission() {
+    var all = listSubmissions();
+    return all.length ? all[all.length - 1] : null;
+  }
   function saveSubmission(payload) {
     var id =
       typeof crypto !== 'undefined' && crypto.randomUUID
@@ -459,7 +422,7 @@
   /* ============================================================
      APP STATE  (mirrors Diagnostic.jsx)
      ============================================================ */
-  var COMPUTE_MS = 1900;
+  var COMPUTE_MS = 400;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   var state = {
@@ -469,6 +432,8 @@
     qIndex: 0,
     result: null,
     emailStatus: null, // null | sending | sent | failed
+    viewingSaved: false,
+    booted: false,
   };
   var savedSubmission = false;
 
@@ -506,13 +471,10 @@
   }
 
   function emailStatusText(status) {
-    if (status === 'sent') {
-      return 'Your results have been sent to the Sendfull team — we’ll be in touch.';
-    }
-    if (status === 'failed') {
-      return 'We couldn’t send your results automatically — reach us at ' + SENDFULL_EMAIL + '.';
-    }
-    return 'Sending your results to the Sendfull team…';
+    if (status === 'sent') return 'Sent to Sendfull. We’ll be in touch.';
+    if (status === 'failed') return 'Could not send. Email ' + SENDFULL_EMAIL + '.';
+    if (status === 'saved') return 'Saved in this browser.';
+    return 'Sending a summary to Sendfull.';
   }
 
   function setEmailStatus(status) {
@@ -532,11 +494,11 @@
     var lines = [
       'AUTOMATION READINESS DIAGNOSTIC — RESULTS',
       '',
-      'Name: ' + (lead.name || '—'),
-      'Email: ' + (lead.email || '—'),
-      'Company: ' + (lead.company || '—'),
-      'Role: ' + (lead.role || '—'),
-      'Initiative assessed: ' + (lead.initiative || '—'),
+      'Name: ' + (lead.name || '(not given)'),
+      'Email: ' + (lead.email || '(not given)'),
+      'Company: ' + (lead.company || '(not given)'),
+      'Role: ' + (lead.role || '(not given)'),
+      'Initiative assessed: ' + (lead.initiative || '(not given)'),
     ];
     if (lead.context) lines.push('What it does: ' + lead.context);
     lines.push('');
@@ -545,15 +507,15 @@
     lines.push('');
     lines.push(
       'Could you automate? (capability): ' +
-        Math.round(result.could * 100) + '%  —  ' + result.section2 + '/20'
+        Math.round(result.could * 100) + '% (' + result.section2 + '/20)'
     );
     lines.push(
       'Should you automate? (value): ' +
-        Math.round(result.should * 100) + '%  —  ' + result.section3 + '/20'
+        Math.round(result.should * 100) + '% (' + result.section3 + '/20)'
     );
     lines.push(
-      'Strategy Gap Risk: ' + band.label + '  —  ' + result.riskScore +
-        '/20 (band ' + band.range + ')'
+      'Strategy Gap Risk: ' + band.label + ' (' + result.riskScore +
+        '/20, band ' + band.range + ')'
     );
     lines.push('');
     lines.push('RECOMMENDED NEXT STEP — ' + rec.chapter);
@@ -613,34 +575,33 @@
     }
     return 0;
   }
-  function hasProgress() {
-    return answeredCount(state.answers) > 0 || !!state.lead;
-  }
-
   /* ---------- top bar ---------- */
   function renderBar() {
-    var answered = answeredCount(state.answers);
-    var pct =
-      state.phase === 'questions'
-        ? Math.round((answered / TOTAL_QUESTIONS) * 100)
-        : state.phase === 'computing' || state.phase === 'results'
-        ? 100
-        : 0;
-
     if (state.phase === 'questions') {
+      var q = QUESTIONS[state.qIndex];
+      var n = state.qIndex + 1;
+      var pct = Math.round((n / TOTAL_QUESTIONS) * 100);
+      var label = 'Question ' + n + ' of ' + TOTAL_QUESTIONS;
       barExtraEl.innerHTML =
-        '<div class="progress" aria-hidden="true"><div class="progress-fill"></div></div>' +
-        '<span class="progress-label">' + (state.qIndex + 1) + ' / ' + TOTAL_QUESTIONS + '</span>';
-      /* let the width transition run */
+        '<div class="diag-progress">' +
+        '<div class="diag-progress-meta">' +
+        '<span class="progress-label">' + label + '</span>' +
+        '<span class="progress-section">' + esc(SECTIONS[q.section].name) + '</span>' +
+        '</div>' +
+        '<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="' + TOTAL_QUESTIONS +
+        '" aria-valuenow="' + n + '" aria-valuetext="' + label + ', ' + esc(SECTIONS[q.section].name) + '">' +
+        '<div class="progress-fill"></div></div></div>' + savedResultsLink();
+      bindSavedResults();
       var fill = barExtraEl.querySelector('.progress-fill');
       requestAnimationFrame(function () {
         fill.style.width = pct + '%';
       });
-    } else if (state.phase === 'intro' || state.phase === 'lead') {
-      barExtraEl.innerHTML = '<a href="/diagnostic" class="nav-link">Exit</a>';
+    } else if (state.phase === 'lead') {
+      barExtraEl.innerHTML =
+        '<a href="/diagnostic" class="nav-link">Exit</a>' + savedResultsLink();
+      bindSavedResults();
     } else if (state.phase === 'results') {
-      barExtraEl.innerHTML = '<button type="button" class="nav-link" id="bar-retake">Re-take</button>';
-      barExtraEl.querySelector('#bar-retake').addEventListener('click', handleRetake);
+      barExtraEl.innerHTML = '<a href="/diagnostic" class="nav-link">Overview</a>';
     } else {
       barExtraEl.innerHTML = '';
     }
@@ -655,80 +616,69 @@
     panelEl.className = 'diag-panel' + (isWide ? ' diag-panel-wide' : '');
 
     var wrapClass = '';
-    var wrapStyle = '';
-    if (state.phase === 'questions') {
-      wrapClass = 'card';
-      wrapStyle = 'padding: var(--sp-7)';
-    } else if (state.phase === 'computing') {
-      wrapClass = 'card card-glass';
-      wrapStyle = 'padding: var(--sp-9) var(--sp-7)';
+    if (state.phase === 'questions' || state.phase === 'computing') {
+      wrapClass = 'card diag-card';
     }
 
     var inner = document.createElement('div');
     inner.className = 'step-enter' + (wrapClass ? ' ' + wrapClass : '');
-    if (wrapStyle) inner.setAttribute('style', wrapStyle);
 
-    if (state.phase === 'intro') renderIntro(inner);
-    else if (state.phase === 'lead') renderLead(inner);
+    if (state.phase === 'lead') renderLead(inner);
     else if (state.phase === 'questions') renderQuestion(inner);
     else if (state.phase === 'computing') renderComputing(inner);
     else if (state.phase === 'results') renderResults(inner);
 
     panelEl.innerHTML = '';
     panelEl.appendChild(inner);
+
+    var navigating = state.booted;
+    state.booted = true;
+    if (!navigating) return;
+    var heading = panelEl.querySelector('#diag-heading');
+    if (heading) {
+      try { heading.focus({ preventScroll: true }); } catch (e) { heading.focus(); }
+    }
+    announce(announceText());
   }
 
-  /* ---------- INTRO ---------- */
-  function renderIntro(host) {
-    host.className = 'card card-glass intro-card step-enter';
-    host.setAttribute('style', 'padding: var(--sp-7)');
-    var learn = [
-      { icon: ICON.compass, title: 'Your quadrant', text: 'Where this initiative sits on the Autonomy Decision Matrix — Hold, Question, Assist, or Automate.' },
-      { icon: ICON.gauge, title: 'Your Strategy Gap Risk Score', text: 'How reactive vs. intentional your current approach is — scored 0–20.' },
-      { icon: ICON.route, title: 'Your next step', text: 'One recommended move, scaled precisely to where you are right now.' },
-    ];
-    var items = learn.map(function (l, i) {
-      return (
-        '<div class="intro-list-item">' +
-        '<span class="ico">' + l.icon + '</span>' +
-        '<div><strong style="color:var(--text);display:block">' + (i + 1) + '. ' + esc(l.title) + '</strong>' +
-        '<span class="muted" style="font-size:0.96rem">' + esc(l.text) + '</span></div>' +
-        '</div>'
-      );
-    }).join('');
+  function announce(msg) {
+    var el = document.getElementById('diag-live');
+    if (!el || !msg) return;
+    el.textContent = '';
+    window.setTimeout(function () { el.textContent = msg; }, 40);
+  }
 
-    host.innerHTML =
-      '<span class="pill" style="margin:0 auto">8 minutes · 15 questions</span>' +
-      '<h1 class="h1" style="margin-top:var(--sp-5)">Let’s pressure-test one initiative.</h1>' +
-      '<p class="lead measure mx-auto" style="margin-top:var(--sp-4)">' +
-      'Answer for a <strong style="color:var(--text)">specific</strong> AI or automation initiative ' +
-      'you’re considering or already building — not your organization in the abstract. ' +
-      'If you’re weighing several, pick the one your leadership is most invested in.</p>' +
-      '<div class="intro-list" style="margin:var(--sp-6) 0">' + items + '</div>' +
-      '<div class="stack gap-3" style="align-items:center">' +
-      '<button class="btn btn-primary btn-lg" id="intro-begin">Begin the diagnostic ' + ICON.arrowRight(20) + '</button>' +
-      (hasProgress()
-        ? '<button class="q-back" id="intro-resume">or resume your saved run</button>'
-        : '') +
-      '<p class="muted" style="font-size:0.86rem;max-width:46ch">Your progress is saved in this browser. When you finish, a summary is emailed to Sendfull at hello@sendfull.com — not to you. Re-take quarterly to track drift.</p>' +
-      '</div>';
+  function announceText() {
+    if (state.phase === 'questions') {
+      return 'Question ' + (state.qIndex + 1) + ' of ' + TOTAL_QUESTIONS;
+    }
+    if (state.phase === 'results' && state.result) {
+      var quad = QUADRANTS[state.result.quadrant];
+      return quad.name + '. ' + quad.headline;
+    }
+    if (state.phase === 'lead') return 'Who you are, and which project.';
+    if (state.phase === 'computing') return 'Scoring your answers.';
+    return '';
+  }
 
-    host.querySelector('#intro-begin').addEventListener('click', handleBegin);
-    var resume = host.querySelector('#intro-resume');
-    if (resume) resume.addEventListener('click', handleResume);
+  function savedResultsLink() {
+    return latestSubmission()
+      ? '<button type="button" class="nav-link" id="bar-last">Last results</button>'
+      : '';
+  }
+  function bindSavedResults() {
+    var last = barExtraEl.querySelector('#bar-last');
+    if (last) last.addEventListener('click', handleViewLast);
   }
 
   /* ---------- LEAD FORM ---------- */
   function renderLead(host) {
-    host.className = 'card step-enter';
-    host.setAttribute('style', 'padding: var(--sp-7)');
+    host.className = 'card diag-card step-enter';
     var f = state.lead || { name: '', email: '', company: '', role: '', initiative: '', context: '' };
 
     host.innerHTML =
-      '<span class="q-section-tag">Before we begin</span>' +
-      '<h2 class="h2" style="margin-top:var(--sp-3)">Who’s taking this, and on what?</h2>' +
-      '<p class="muted" style="margin-top:var(--sp-2)">We’ll tie your results to this initiative so the recommendation lands where it matters.</p>' +
-      '<form class="stack gap-4" style="margin-top:var(--sp-6)" novalidate id="lead-form">' +
+      '<h2 class="h2" id="diag-heading" tabindex="-1">Who you are, and which project.</h2>' +
+      '<form class="stack gap-4" style="margin-top:var(--sp-5)" novalidate id="lead-form">' +
       '<div class="form-grid">' +
       field('lf-name', 'Your name', 'input', f.name, 'Jane Rivera', 'name') +
       field('lf-email', 'Work email', 'input', f.email, 'jane@company.com', 'email', 'email') +
@@ -750,7 +700,7 @@
       '</div>' +
       '<div class="q-nav" style="margin-top:var(--sp-2)">' +
       '<button type="button" class="q-back" id="lead-back">' + ICON.arrowLeft(16) + ' Back</button>' +
-      '<button type="submit" class="btn btn-primary" id="lead-submit" disabled>Start question 1 ' + ICON.arrowRight(20) + '</button>' +
+      '<button type="submit" class="btn btn-primary" id="lead-submit" disabled>See results</button>' +
       '</div>' +
       '</form>';
 
@@ -832,18 +782,28 @@
 
     /* show errors */
     var keyToId = { name: 'lf-name', email: 'lf-email', initiative: 'lf-init' };
+    var focused = false;
     Object.keys(keyToId).forEach(function (key) {
       var el = host.querySelector('#' + keyToId[key]);
       if (!el) return;
       var existing = el.parentNode.querySelector('.field-error');
       if (existing) existing.remove();
       el.classList.remove('error');
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('aria-describedby');
       if (errors[key]) {
         el.classList.add('error');
+        el.setAttribute('aria-invalid', 'true');
         var span = document.createElement('span');
         span.className = 'field-error';
+        span.id = keyToId[key] + '-error';
         span.textContent = errors[key];
+        el.setAttribute('aria-describedby', span.id);
         el.parentNode.appendChild(span);
+        if (!focused) {
+          el.focus();
+          focused = true;
+        }
       }
     });
 
@@ -864,39 +824,47 @@
     var opts = q.options.map(function (opt) {
       var selected = value === opt.points;
       return (
-        '<button type="button" role="radio" aria-checked="' + selected + '" class="q-option" ' +
-        'data-selected="' + selected + '" data-points="' + opt.points + '">' +
+        '<label class="q-option">' +
+        '<input type="radio" name="answer" value="' + opt.points + '"' +
+        (selected ? ' checked' : '') + '>' +
         '<span class="q-radio" aria-hidden="true"><i></i></span>' +
         '<span>' + esc(opt.label) + '</span>' +
-        '</button>'
+        '</label>'
       );
     }).join('');
 
-    var isLast = state.qIndex >= TOTAL_QUESTIONS - 1;
-    var nextLabel = isLast ? 'See results' : 'Next';
+    var nextLabel = 'Next';
 
     host.innerHTML =
-      '<div class="stack gap-2" style="margin-bottom:var(--sp-5)">' +
-      '<span class="q-section-tag">Section ' + q.section + ' · ' + esc(section.name) + '</span>' +
-      '<span class="muted" style="font-size:0.9rem">Question ' + (state.qIndex + 1) + ' of ' + TOTAL_QUESTIONS + '</span>' +
-      '</div>' +
-      '<h2 class="q-text">' + esc(q.text) + '</h2>' +
-      '<div class="q-options" role="radiogroup" aria-label="' + esc(q.text) + '" style="margin-top:var(--sp-6)">' +
+      '<form id="q-form">' +
+      '<p class="q-section-tag">Section ' + q.section + ' of 3 · ' + esc(section.name) + '</p>' +
+      '<h2 class="q-text" id="diag-heading" tabindex="-1">' + esc(q.text) + '</h2>' +
+      '<p class="sr-only">Choose one answer. Arrow keys move between answers.</p>' +
+      '<fieldset class="q-options">' +
+      '<legend class="sr-only">' + esc(q.text) + '</legend>' +
       opts +
-      '</div>' +
-      '<div class="q-nav" style="margin-top:var(--sp-6)">' +
+      '</fieldset>' +
+      '<p class="field-error" id="q-error" hidden>Choose an answer to continue.</p>' +
+      '<div class="q-nav">' +
       '<button type="button" class="q-back" id="q-back">' + ICON.arrowLeft(16) + ' Back</button>' +
-      '<button type="button" class="btn btn-primary" id="q-next"' +
-      (value === undefined ? ' disabled' : '') + '>' +
-      nextLabel + ' ' + ICON.arrowRight(20) +
-      '</button>' +
-      '</div>';
+      '<button type="submit" class="btn btn-primary" id="q-next">' + nextLabel + '</button>' +
+      '</div></form>';
 
     host.querySelector('#q-back').addEventListener('click', handleBack);
-    host.querySelector('#q-next').addEventListener('click', handleNext);
-    host.querySelectorAll('.q-option').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        handleSelect(parseInt(btn.getAttribute('data-points'), 10));
+    host.querySelector('#q-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (state.answers[q.id] === undefined) {
+        var err = host.querySelector('#q-error');
+        if (err) err.hidden = false;
+        var first = host.querySelector('input[type="radio"]');
+        if (first) first.focus();
+        return;
+      }
+      handleNext();
+    });
+    host.querySelectorAll('input[type="radio"]').forEach(function (input) {
+      input.addEventListener('change', function () {
+        handleSelect(parseInt(input.value, 10));
       });
     });
   }
@@ -905,11 +873,9 @@
   function renderComputing(host) {
     host.innerHTML =
       '<div class="computing">' +
-      '<div class="computing-ring"></div>' +
-      '<div class="stack gap-2">' +
-      '<h2 class="h2">Plotting your position…</h2>' +
-      '<p class="muted">Scoring capability, value, and Strategy Gap signals.</p>' +
-      '</div></div>';
+      '<div class="computing-ring" aria-hidden="true"></div>' +
+      '<h2 class="h2" id="diag-heading" tabindex="-1">Scoring your answers.</h2>' +
+      '</div>';
   }
 
   /* ---------- RESULTS ---------- */
@@ -920,172 +886,63 @@
     var quad = QUADRANTS[r.quadrant];
     var band = RISK_BANDS[r.riskBand];
     var rec = RECOMMENDATIONS[r.recommendationKey];
-    var tl = THROUGHLINE[r.quadrant];
-    var fit = FIT_COPY[rec.workshopFit];
-
     var couldPct = Math.round(r.could * 100);
     var shouldPct = Math.round(r.should * 100);
-    var initiative = (state.lead && state.lead.initiative) || 'your initiative';
-    var firstName = state.lead && state.lead.name ? state.lead.name.split(' ')[0] : null;
+    var initiative = (state.lead && state.lead.initiative) || 'This project';
+    var emailNote = state.viewingSaved ? 'saved' : (state.emailStatus || 'sending');
 
     host.innerHTML =
       '<div class="results">' +
-      /* verdict */
-      '<div class="verdict enter" style="--verdict-color:' + quad.color + ';--verdict-glow:' + quad.glow + '">' +
-      '<div class="verdict-inner stack gap-4">' +
-      '<span class="verdict-eyebrow">' +
-      (firstName ? esc(firstName) + ', your ' : 'Your ') +
-      'diagnostic result · “' + esc(initiative) + '”</span>' +
-      '<div><div class="muted" style="font-size:1rem;margin-bottom:6px">This initiative belongs in</div>' +
-      '<h1 class="verdict-quad"><em>' + esc(quad.name) + '</em></h1></div>' +
-      '<p class="lead" style="max-width:52ch"><strong style="color:var(--text)">' +
-      esc(quad.headline) + '</strong> ' + esc(quad.summary) + '</p>' +
-      /* short disclaimer — lives inside the verdict block so it travels
-         with any screenshot of the quadrant recommendation */
-      '<p class="results-disclaimer-short">Informational only, not professional advice. ' +
-      'See <a class="textlink" href="/terms" target="_blank" rel="noopener">full Terms</a>.</p>' +
+      '<div class="verdict" style="--verdict-color:' + quad.color + ';--verdict-glow:' + quad.glow + '">' +
+      '<div class="verdict-inner stack gap-3">' +
+      '<p class="verdict-eyebrow">' + esc(initiative) + '</p>' +
+      '<h1 class="verdict-quad" id="diag-heading" tabindex="-1"><em>' + esc(quad.name) + '</em></h1>' +
+      '<p><strong style="color:var(--text)">' + esc(quad.headline) + '</strong> ' + esc(quad.summary) + '</p>' +
       '</div></div>' +
 
-      /* matrix */
-      '<div class="reveal card" style="padding:var(--sp-7)">' +
-      '<div class="stack gap-2" style="margin-bottom:var(--sp-6)">' +
-      '<span class="eyebrow">The Autonomy Decision Matrix</span>' +
-      '<h2 class="h2">Where you are — and where strong initiatives head.</h2>' +
-      '<p class="muted measure">Your position is plotted from two scores: whether you <em>could</em> ' +
-      'automate (capability) and whether you <em>should</em> (value). The dashed line points to your ' +
-      'North Star — the Automate quadrant.</p></div>' +
-      '<div class="report-grid">' +
+      '<div class="card diag-card score-board">' +
+      '<dl class="score-list">' +
+      '<div><dt>Could you</dt><dd>' + couldPct + '%</dd></div>' +
+      '<div><dt>Should you</dt><dd>' + shouldPct + '%</dd></div>' +
+      '<div><dt>Strategy gap</dt><dd>' + r.riskScore + '<small>/20</small></dd></div>' +
+      '</dl>' +
+      '<p class="score-band" style="color:' + band.color + '">' + esc(band.label) + '</p>' +
+      '<p class="muted">' + esc(band.summary) + '</p>' +
+      '</div>' +
+
+      '<div class="card diag-card">' +
+      '<h2 class="h3">Autonomy Decision Matrix</h2>' +
       '<div id="results-matrix"></div>' +
-      '<div class="stack gap-5">' +
-      '<div class="matrix-readout">' +
-      readoutRow('Could you automate? (capability)', couldPct + '%') +
-      readoutRow('Should you automate? (value)', shouldPct + '%') +
-      readoutRow('Quadrant', '<span style="color:' + quad.color + '">' + esc(quad.name) + '</span>') +
-      '</div>' +
-      '<div class="card-glass" style="padding:var(--sp-5);border-radius:var(--r-m)">' +
-      '<p class="muted" style="font-size:0.96rem">' +
-      (r.quadrant === 'automate'
-        ? 'You’re already in the North Star quadrant. The work now is proving your strategy and oversight are as mature as your technology.'
-        : 'The gap between your marker and the North Star is the work ahead — and the order you close it in matters as much as whether you do.') +
-      '</p></div></div></div></div>' +
-
-      /* subscores */
-      '<div class="reveal subscores" id="results-subscores">' +
-      subscore('Section 1 · Strategy Gap signals', r.section1, band.color, 0) +
-      subscore('Section 2 · Could you automate?', r.section2, 'var(--accent-bright)', 1) +
-      subscore('Section 3 · Should you automate?', r.section3, 'var(--q-assist)', 2) +
       '</div>' +
 
-      /* risk gauge */
-      '<div class="reveal card" style="padding:var(--sp-7)">' +
-      '<div class="report-grid" style="align-items:center">' +
-      '<div class="stack gap-3">' +
-      '<span class="eyebrow">Strategy Gap Risk Score</span>' +
-      '<h2 class="h2">You’re <span style="color:' + band.color + '">' + esc(band.label.toLowerCase()) + '</span>.</h2>' +
-      '<p class="muted measure">' + esc(band.summary) + '</p>' +
-      '<p class="muted" style="font-size:0.92rem">Scored from Section 1 — how reactive vs. intentional ' +
-      'your approach is. The Strategy Gap is the distance between automation aspiration and execution reality.</p>' +
-      '</div>' +
-      '<div id="results-gauge"></div>' +
-      '</div></div>' +
-
-      /* recommendation */
-      '<div class="reveal rec"><div class="stack gap-4">' +
-      '<div class="stack gap-3">' +
-      '<span class="rec-chapter">Recommended · ' + esc(rec.chapter) + '</span>' +
-      '<h2 class="h2">' + esc(rec.title) + '</h2></div>' +
-      '<p class="lead" style="max-width:58ch">' + esc(rec.body) + '</p>' +
-      '</div></div>' +
-
-      /* throughline */
-      '<div class="reveal card" style="padding:var(--sp-7)">' +
-      '<div class="stack gap-2" style="margin-bottom:var(--sp-6)">' +
-      '<span class="eyebrow">Your throughline</span>' +
-      '<h2 class="h2">Where you are → where you want to go.</h2></div>' +
-      '<div class="throughline">' +
-      '<div class="tl-node"><span class="tl-tag">Today</span>' +
-      '<p style="margin-top:8px;color:var(--text-body)">' + esc(tl.nowState) + '</p></div>' +
-      '<div class="throughline-arrow">' + ICON.arrowRight(28) + '</div>' +
-      '<div class="tl-node dest"><span class="tl-tag">North Star</span>' +
-      '<p style="margin-top:8px;color:var(--text)">' + esc(tl.goalState) + '</p></div>' +
-      '</div>' +
-      '<p class="muted" style="margin-top:var(--sp-5);max-width:64ch;font-size:1rem">' + esc(tl.bridge) + '</p>' +
+      '<div class="rec">' +
+      '<p class="rec-chapter">' + esc(rec.chapter) + '</p>' +
+      '<h2 class="h3">' + esc(rec.title) + '</h2>' +
+      '<p>' + esc(rec.body) + '</p>' +
       '</div>' +
 
-      /* workshop upsell */
-      '<div class="reveal"><div class="cta-band">' +
-      '<div class="cta-band-inner stack gap-4" style="max-width:58ch">' +
-      '<span class="pill" style="margin:0 auto">' + esc(fit.badge) + '</span>' +
-      '<h2 class="h2">' + esc(fit.title) + '</h2>' +
-      '<p class="lead">' + esc(fit.body) + '</p>' +
-      '<div class="stack gap-3" style="align-items:center;margin-top:var(--sp-3)">' +
-      '<a href="/workshop" class="btn btn-primary btn-lg">Explore the Strategy-First AI Workshop ' + ICON.arrowRight(20) + '</a>' +
-      '<div class="stack gap-2" style="align-items:center;color:var(--text-light);font-size:0.92rem">' +
-      '<span class="stack gap-2" style="flex-direction:row"><span class="accent-text">' + ICON.check(15) + '</span> Two-day executive engagement</span>' +
-      '</div></div></div></div></div>' +
+      '<div class="card diag-card next-steps">' +
+      '<h2 class="h3">Next</h2>' +
+      '<ul class="next-list">' +
+      '<li><a class="textlink" href="/contact">Contact Sendfull</a></li>' +
+      '<li><a class="textlink" href="/workshop">Strategy-First AI Workshop</a>' +
+      '<span class="muted">Two-hour executive engagement</span></li>' +
+      '<li><a class="textlink" href="https://rosenfeldmedia.com/books/what-your-machines-should-do/" target="_blank" rel="noreferrer">What Your Machines Should Do</a></li>' +
+      '</ul>' +
+      '<div class="result-actions">' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="results-copy">Copy summary</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="results-print">Print</button>' +
+      '<button type="button" class="btn btn-ghost btn-sm" id="results-retake">Retake</button>' +
+      '</div>' +
+      '<p class="muted" id="diag-email-status" data-email-status="' + esc(emailNote) + '">' +
+      esc(emailStatusText(emailNote)) + '</p>' +
+      '<p class="results-disclaimer-short">Informational only, not professional advice. <a class="textlink" href="/terms">Terms</a>.</p>' +
+      '</div></div>';
 
-      /* full disclaimer — closing-note pair with the "responses are saved" line */
-      '<p class="results-disclaimer-full center">' +
-      'These results are a starting point for discussion, not a recommendation to act. ' +
-      'Decisions about whether and how to automate should involve your team, your context, ' +
-      'and qualified advisors where appropriate. Sendfull LLC is not responsible for actions ' +
-      'taken based on these results.' +
-      '</p>' +
-
-      /* secondary actions */
-      '<div class="reveal center stack gap-3" style="align-items:center">' +
-      '<div class="hr full" style="max-width:280px;margin:0 auto var(--sp-2)"></div>' +
-      '<p class="muted" style="font-size:0.92rem">Re-take quarterly to track drift.</p>' +
-      '<p class="muted" style="font-size:0.92rem">A copy of this run is saved in this browser. The summary is emailed to Sendfull, not to you.</p>' +
-      '<p class="muted" id="diag-email-status" data-email-status="' + (state.emailStatus || 'sending') + '" style="font-size:0.92rem">' +
-      esc(emailStatusText(state.emailStatus)) + '</p>' +
-      '<div class="stack gap-3" style="flex-direction:row;flex-wrap:wrap;justify-content:center">' +
-      '<button class="btn btn-ghost btn-sm" id="results-retake">Re-take the diagnostic</button>' +
-      '</div></div>' +
-      '</div>';
-
-    /* matrix */
     window.SendfullMatrix.render(host.querySelector('#results-matrix'), r, 'You are here');
-    /* risk gauge */
-    renderGauge(host.querySelector('#results-gauge'), r.riskScore, r.riskBand);
-
-    /* subscore bars + countups: trigger when subscores in view */
-    var subEl = host.querySelector('#results-subscores');
-    observeOnce(subEl, 0.3, function () {
-      subEl.classList.add('in');
-    });
-    /* countups inside results */
-    initCountUps(host);
-
-    /* reveal-on-scroll for the report blocks (no reveal.js on this page) */
-    Array.prototype.slice
-      .call(host.querySelectorAll('.reveal'))
-      .forEach(function (el) {
-        observeOnce(el, 0.3, function () {
-          el.classList.add('in');
-        });
-      });
-
     host.querySelector('#results-retake').addEventListener('click', handleRetake);
-
-    function readoutRow(k, v) {
-      return (
-        '<div class="readout-row"><span class="readout-k">' + esc(k) + '</span>' +
-        '<span class="readout-v">' + v + '</span></div>'
-      );
-    }
-    function subscore(label, score, color, i) {
-      var pct = (score / 20) * 100;
-      return (
-        '<div class="subscore">' +
-        '<div class="subscore-label">' + esc(label) + '</div>' +
-        '<div class="subscore-val" style="margin-top:6px">' +
-        '<span data-countup="' + score + '" data-duration="1.2">0</span> <small>/ 20</small></div>' +
-        '<div class="subscore-track">' +
-        '<div class="subscore-bar" style="background:' + color + ';--bar-w:' + pct + '%;--bar-delay:' + (0.15 * i) + 's"></div>' +
-        '</div></div>'
-      );
-    }
+    host.querySelector('#results-copy').addEventListener('click', copySummary);
+    host.querySelector('#results-print').addEventListener('click', function () { window.print(); });
   }
 
   /* ---------- RISK GAUGE (port of RiskGauge.jsx) ---------- */
@@ -1222,51 +1079,28 @@
   /* ============================================================
      HANDLERS (mirror Diagnostic.jsx)
      ============================================================ */
-  function handleBegin() {
-    clearDraft();
-    savedSubmission = false;
-    state.answers = {};
-    state.lead = null;
-    state.qIndex = 0;
-    state.result = null;
-    state.emailStatus = null;
-    state.phase = 'lead';
-    track('diagnostic_start');
-    track('toolkit_start', { tool: 'diagnostic' });
-    render();
-  }
-
-  function handleResume() {
-    track('diagnostic_resume');
-    if (isComplete(state.answers)) {
-      goComputing();
-    } else if (state.lead) {
-      state.qIndex = firstUnanswered();
-      state.phase = 'questions';
-      track('toolkit_step', {
-        step_number: state.qIndex + 1,
-        step_count: TOTAL_QUESTIONS,
-        tool: 'diagnostic'
-      });
-      render();
-    } else {
-      state.phase = 'lead';
-      render();
+  function enterQuestions(index, resumed) {
+    state.qIndex = index;
+    state.phase = 'questions';
+    state.viewingSaved = false;
+    if (resumed) track('diagnostic_resume');
+    else {
+      track('diagnostic_start');
+      track('toolkit_start', { tool: 'diagnostic' });
     }
+    track('toolkit_step', {
+      step_number: index + 1,
+      step_count: TOTAL_QUESTIONS,
+      tool: 'diagnostic'
+    });
+    render();
   }
 
   function handleLeadSubmit(data) {
     state.lead = data;
     track('diagnostic_lead_submit');
     saveDraft({ lead: data, answers: state.answers });
-    state.qIndex = firstUnanswered();
-    state.phase = 'questions';
-    track('toolkit_step', {
-      step_number: state.qIndex + 1,
-      step_count: TOTAL_QUESTIONS,
-      tool: 'diagnostic'
-    });
-    render();
+    goComputing();
   }
 
   function handleSelect(points) {
@@ -1280,33 +1114,16 @@
       });
       saveDraft({ lead: state.lead, answers: state.answers });
     }
-
-    /* reflect the selection in-place so the step-enter animation
-       does not replay on every click */
-    var opts = panelEl.querySelectorAll('.q-option');
-    Array.prototype.slice.call(opts).forEach(function (btn) {
-      var sel = parseInt(btn.getAttribute('data-points'), 10) === points;
-      btn.setAttribute('data-selected', String(sel));
-      btn.setAttribute('aria-checked', String(sel));
-    });
-
-    /* enable Next now that an answer is picked */
-    var next = panelEl.querySelector('#q-next');
-    if (next) next.disabled = false;
-
-    /* advance the progress bar in place */
-    var fill = barExtraEl.querySelector('.progress-fill');
-    if (fill) {
-      fill.style.width =
-        Math.round((answeredCount(state.answers) / TOTAL_QUESTIONS) * 100) + '%';
-    }
+    var err = panelEl.querySelector('#q-error');
+    if (err) err.hidden = true;
   }
 
   function handleNext() {
     var q = QUESTIONS[state.qIndex];
     if (state.answers[q.id] === undefined) return;
     if (state.qIndex >= TOTAL_QUESTIONS - 1) {
-      goComputing();
+      state.phase = 'lead';
+      render();
     } else {
       state.qIndex += 1;
       track('toolkit_step', {
@@ -1320,15 +1137,16 @@
 
   function handleBack() {
     if (state.phase === 'lead') {
-      state.phase = 'intro';
+      state.qIndex = TOTAL_QUESTIONS - 1;
+      state.phase = 'questions';
       render();
     } else if (state.phase === 'questions') {
       if (state.qIndex === 0) {
-        state.phase = 'lead';
+        window.location.href = '/diagnostic';
       } else {
         state.qIndex -= 1;
+        render();
       }
-      render();
     }
   }
 
@@ -1341,13 +1159,78 @@
     state.qIndex = 0;
     state.result = null;
     state.emailStatus = null;
-    state.phase = 'intro';
+    state.viewingSaved = false;
+    enterQuestions(0, false);
+  }
+
+  function handleViewLast() {
+    var record = latestSubmission();
+    if (!record || !record.result) return;
+    state.lead = record.lead;
+    state.answers = record.answers || {};
+    state.result = record.result;
+    state.viewingSaved = true;
+    state.emailStatus = 'saved';
+    savedSubmission = true;
+    state.phase = 'results';
     render();
   }
 
+  function buildShareText(lead, result) {
+    var quad = QUADRANTS[result.quadrant];
+    var band = RISK_BANDS[result.riskBand];
+    var rec = RECOMMENDATIONS[result.recommendationKey];
+    return [
+      'Automation Readiness Diagnostic',
+      'Project: ' + ((lead && lead.initiative) || ''),
+      'Quadrant: ' + quad.name + '. ' + quad.headline,
+      'Could you: ' + Math.round(result.could * 100) + '% (' + result.section2 + '/20)',
+      'Should you: ' + Math.round(result.should * 100) + '% (' + result.section3 + '/20)',
+      'Strategy gap: ' + band.label + ' (' + result.riskScore + '/20)',
+      'Next: ' + rec.title + '. ' + rec.body,
+      'https://www.sendfull.com/diagnostic/',
+    ].join('\n');
+  }
+
+  function copySummary() {
+    var text = buildShareText(state.lead, state.result);
+    var btn = document.getElementById('results-copy');
+    function done() {
+      if (!btn) return;
+      var prev = btn.textContent;
+      btn.textContent = 'Copied';
+      window.setTimeout(function () { btn.textContent = prev; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.left = '-999px';
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+  }
+
   function goComputing() {
+    state.viewingSaved = false;
     state.phase = 'computing';
     render();
+    var reduce =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(function () {
       var r = computeResult(state.answers);
       state.result = r;
@@ -1371,7 +1254,7 @@
       }
       state.phase = 'results';
       render();
-    }, COMPUTE_MS);
+    }, reduce ? 0 : COMPUTE_MS);
   }
 
   /* ============================================================
@@ -1387,8 +1270,15 @@
     if (draft.lead) state.lead = draft.lead;
     if (draft.answers) state.answers = draft.answers;
 
-    state.phase = 'intro';
-    render();
+    if (isComplete(state.answers)) {
+      track('diagnostic_resume');
+      state.phase = 'lead';
+      render();
+    } else if (answeredCount(state.answers) > 0 || state.lead) {
+      enterQuestions(firstUnanswered(), true);
+    } else {
+      enterQuestions(0, false);
+    }
   }
 
   if (document.readyState === 'loading') {

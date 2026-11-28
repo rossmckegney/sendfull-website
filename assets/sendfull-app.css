@@ -2101,3 +2101,279 @@ h4 {
   line-height: 1.6;
   color: var(--text-light);
 }
+
+/* ================================================================
+   DIAGNOSTIC REFRESH
+   Light-paper fixes and the tighter quiz / results layout.
+   Scoped to the diagnostic pages (classes only they use), plus the
+   skip link, which sits on a navy button.
+   ================================================================ */
+.skip-link {
+  color: #fff;
+}
+.hero-compact {
+  padding: 72px 0 88px;
+}
+.framework {
+  width: min(100%, 420px);
+}
+.framework-y,
+.framework-x {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.framework-y {
+  margin-bottom: 8px;
+}
+.framework-x {
+  margin-top: 8px;
+  text-align: right;
+}
+.framework-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+}
+.framework-cell {
+  padding: 28px 12px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--text);
+}
+.framework-cell:nth-child(odd) {
+  border-right: 1.5px solid var(--border-strong);
+}
+.framework-cell:nth-child(-n + 2) {
+  border-bottom: 1.5px solid var(--border-strong);
+}
+.framework-assist { box-shadow: inset 0 4px 0 var(--q-assist); }
+.framework-automate { box-shadow: inset 0 4px 0 var(--q-automate); }
+.framework-hold { box-shadow: inset 0 4px 0 var(--q-hold); }
+.framework-question { box-shadow: inset 0 4px 0 var(--q-question); }
+@media (max-width: 640px) {
+  .hero-compact { padding: 40px 0 56px; }
+  .framework-cell { padding: 22px 8px; font-size: 1.2rem; }
+}
+.diag-stage {
+  align-items: flex-start;
+}
+.diag-bar-extra {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sp-4);
+  flex: 1;
+  min-width: 0;
+}
+.diag-progress {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.diag-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+}
+.progress-section {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-align: right;
+}
+.progress {
+  background: var(--surface-3);
+  max-width: none;
+}
+.diag-card {
+  padding: var(--sp-6);
+}
+.intro-card {
+  text-align: left;
+}
+.intro-actions {
+  align-items: flex-start;
+  margin-top: var(--sp-6);
+}
+.intro-note {
+  font-size: 0.92rem;
+  max-width: 48ch;
+}
+.input,
+.textarea {
+  background: #fff;
+}
+.checkbox-row input[type='checkbox'] {
+  background: #fff;
+}
+.computing-ring {
+  border-color: var(--border-2);
+  border-top-color: var(--accent);
+}
+fieldset.q-options {
+  border: 0;
+  padding: 0;
+  margin: var(--sp-5) 0 0;
+  min-inline-size: 0;
+}
+.q-option {
+  position: relative;
+  min-height: 48px;
+}
+.q-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.q-option:has(input:checked) {
+  border-color: var(--accent);
+  background: #e7eaf6;
+  color: var(--text);
+}
+.q-option:has(input:checked) .q-radio {
+  border-color: var(--accent);
+}
+.q-option:has(input:checked) .q-radio i {
+  transform: scale(1);
+}
+.q-option:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.q-nav {
+  margin-top: var(--sp-5);
+}
+.score-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  margin: 0;
+}
+.score-list dt {
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+.score-list dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1;
+}
+.score-list dd small {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+.score-band {
+  margin-top: var(--sp-4);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.score-board .muted {
+  margin-top: 4px;
+}
+#results-matrix {
+  margin-top: var(--sp-4);
+}
+.rec h2,
+.rec p {
+  margin-top: var(--sp-3);
+}
+.next-list {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+  margin-top: var(--sp-4);
+}
+.next-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: var(--sp-5);
+}
+#diag-email-status {
+  margin-top: var(--sp-4);
+  font-size: 0.92rem;
+}
+@media (max-width: 640px) {
+  .diag-bar-inner {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .diag-bar-extra {
+    flex: 1 1 100%;
+  }
+  .diag-stage {
+    padding: 20px 16px 40px;
+  }
+  .diag-card {
+    padding: 20px 16px;
+  }
+  .score-list {
+    grid-template-columns: 1fr;
+  }
+  .diag-progress-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  .progress-section {
+    max-width: none;
+    text-align: left;
+  }
+  .diag .btn-lg {
+    height: 3.25rem;
+    padding: 0 var(--sp-5);
+  }
+  .q-nav {
+    position: sticky;
+    bottom: 0;
+    background: var(--surface);
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border);
+    z-index: 2;
+  }
+}
+@media print {
+  .diag-bar,
+  .ambient,
+  .result-actions,
+  .skip-link {
+    display: none !important;
+  }
+  .diag-stage {
+    padding: 0;
+  }
+  body {
+    background: #fff;
+  }
+  .verdict,
+  .card,
+  .rec {
+    break-inside: avoid;
+  }
+}
