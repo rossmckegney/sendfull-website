@@ -12,7 +12,13 @@ Sendfull helps product teams decide where automation fits, and where it does not
 - https://www.sendfull.com/diagnostic/ : Fifteen questions, about eight minutes, for one project.
 - https://www.sendfull.com/workshop/ : Two hours for 5 to 8 senior leaders.
 - https://www.sendfull.com/book/ : What Your Machines Should Do
-- https://www.sendfull.com/resources/ : A guide to the Sendfull Substack. Essays stay on Substack.
+- https://www.sendfull.com/resources/ : A short guide to the Sendfull Substack. Essays stay on Substack.
+- https://www.sendfull.com/guides/ : Original guides on what to automate, human-in-the-loop, cognitive offloading, and AI adoption mistakes. Quotes are Stef Hutka’s, linked to the essays.
+- https://www.sendfull.com/guides/what-to-automate/ : Tasks, not jobs. Could you, and should you.
+- https://www.sendfull.com/guides/human-in-the-loop/ : Human-in-the-loop and human-on-the-loop.
+- https://www.sendfull.com/guides/cognitive-offloading/ : When a tool expands thinking, and when it replaces it.
+- https://www.sendfull.com/guides/ai-adoption-mistakes/ : The Automation Strategy Gap and the full automation fallacy.
+- https://www.sendfull.com/glossary/ : Short definitions in Stef Hutka’s words.
 - https://www.sendfull.com/faq/ : Short answers
 - https://www.sendfull.com/book-tour/ : Talks
 - https://www.sendfull.com/book-a-call/ : A 30-minute scoping call. The contact form is the request path until a scheduler is connected.
@@ -20,5 +26,6 @@ Sendfull helps product teams decide where automation fits, and where it does not
 ## Also
 
 - Book: https://rosenfeldmedia.com/books/what-your-machines-should-do/
-- Newsletter: https://sendfull.substack.com
+- Newsletter: https://sendfull.substack.com (stays on Substack; not a sendfull.com blog)
+- Kirkus review: https://www.kirkusreviews.com/book-reviews/stefanie-hutka/what-your-machines-should-do/
 - Stefanie Hutka: https://www.stefaniehutka.com/

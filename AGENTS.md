@@ -6,11 +6,11 @@ After December 12, 2026, remove the book discount code HUTKA-SUBSTACK and the se
 
 Refresh the sitemap lastmod dates when public pages change. /diagnostic/start/ stays out of the sitemap and noindex.
 
-Do not republish Substack posts on sendfull.com. The resources page is a short guide with links.
+The newsletter stays on Substack. Do not add a blog.sendfull.com. Guide pages may summarize Stef Hutka’s essays in original prose, with short quotes and a link to each source post. Do not republish a full post.
 
-Do not add testimonials, client names, or case studies until Ross or Stef supplies the approved wording.
+The publisher of What Your Machines Should Do is Rosenfeld Media. Do not name any other publisher.
 
-Book markup uses Rosenfeld Media as the publisher, matching the book page and this site. Do not switch it to another publisher name unless Ross confirms it.
+The Kirkus line may be quoted exactly and linked to the Kirkus review. Endorsements may be quoted only when they appear on the Rosenfeld Media book page, exactly as published, with the name and title shown there. Trimming is allowed only with an ellipsis. Do not add star ratings or other testimonials, client names, or case studies.
 
 ## Design system
 
