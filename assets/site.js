@@ -93,13 +93,10 @@
     if (!row) return;
 
     var disciplines = [
-      'AI',
-      'Agents',
-      'Product Strategy',
-      'Vendor Selection',
-      'Recruiting',
-      'M&A',
-      'Evals',
+      'product teams',
+      'the diagnostic',
+      'the workshop',
+      'the book',
     ];
     var words = row.querySelectorAll('._word_11075_122');
     if (words.length < 2) return;
