@@ -454,6 +454,22 @@
 .book-tour-inner li + li {
   margin-top: var(--spaceS);
 }
+.book-praise {
+  padding-bottom: var(--space2XL);
+  scroll-margin-top: 5rem;
+}
+.book-praise blockquote {
+  margin: var(--spaceL) 0 0;
+  padding-left: var(--spaceM);
+  border-left: 3px solid #aa698a;
+  max-width: 68ch;
+}
+.book-praise blockquote p {
+  margin: 0;
+}
+.book-praise .doc-credit {
+  margin: var(--spaceS) 0 0;
+}
 @media (max-width: 696px) {
   body.sf-product main._section_cvvm4_2,
   body.sf-product .diag._section_cvvm4_2 {
