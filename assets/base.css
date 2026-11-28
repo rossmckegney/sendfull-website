@@ -125,15 +125,16 @@
   }
 
   [data-theme='light'] {
-    --background: oklch(96.12% 0 0);
-    --backgroundLight: var(--white);
-    --primary: oklch(58% 0.23 290);
-    --accent: oklch(58% 0.23 290);
-    --error: oklch(63.17% 0.259 25.41);
-    --text: var(--black);
-    --textTitle: color-mix(in lab, var(--text) 90%, transparent);
-    --textBody: color-mix(in lab, var(--text) 75%, transparent);
-    --textLight: color-mix(in lab, var(--text) 55%, transparent);
+    /* Paper, navy ink, and coral from the book cover; mauve from the strategy-gap diagram. */
+    --background: #F6F1EA;
+    --backgroundLight: #FFFBF7;
+    --primary: #2E4081;
+    --accent: #B84336;
+    --error: #B42318;
+    --text: #1D2758;
+    --textTitle: #1D2758;
+    --textBody: #2C3450;
+    --textLight: #5C5470;
   }
 
   @font-face {
@@ -383,9 +384,28 @@
 }
 .book-tour-date {
   margin: 0;
-  color: var(--primary);
+  color: #B84336;
   font-weight: var(--fontWeightMedium);
   letter-spacing: 0.04em;
+}
+.book-tour-inner > h2 {
+  border-top: 2px dashed #AA698A;
+  padding-top: 1.25rem;
+}
+.book-tour-event {
+  background: #FFFBF7;
+  border-color: #C4A0B0;
+}
+.book-tour-figure {
+  margin: 0 0 var(--space3XL);
+  max-width: 280px;
+}
+.book-tour-figure img {
+  width: 100%;
+  height: auto;
+  border: 2px dashed #AA698A;
+  border-radius: 18px;
+  background: #FFFcf8;
 }
 .book-tour-register {
   margin-top: var(--spaceS);
