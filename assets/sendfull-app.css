@@ -43,8 +43,8 @@
   --risk-good: oklch(74% 0.15 158);
 
   /* type */
-  --font-display: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: Gotham, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: Gotham, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* spacing scale */
   --sp-1: 4px;
@@ -290,18 +290,25 @@ h4 {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: white;
-  box-shadow:
-    0 0 0 1px oklch(100% 0 0 / 0.06) inset,
-    0 12px 40px -14px var(--accent-glow);
+  background: transparent;
+  color: #fff;
+  border-radius: 0;
+  box-shadow: none;
+  position: relative;
+  isolation: isolate;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #2E4081;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
 }
 .btn-primary:hover {
-  background: var(--accent-bright);
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 0 1px oklch(100% 0 0 / 0.08) inset,
-    0 18px 50px -14px var(--accent-glow);
+  background: transparent;
+  transform: scale(1.03);
+  box-shadow: none;
 }
 
 .btn-ghost {
@@ -2220,6 +2227,7 @@ h4 {
   display: none;
   margin: 0;
 }
+.diag-bar .brand { display: none; }
 .diag-bar-extra {
   display: flex;
   align-items: center;
