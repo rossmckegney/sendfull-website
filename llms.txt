@@ -23,6 +23,7 @@ Sendfull helps product teams decide where automation fits, and where it does not
 - https://www.sendfull.com/guides/synthetic-users/ : Synthetic users return an average.
 - https://www.sendfull.com/guides/cognitive-traps-of-automation/ : The substitution myth.
 - https://www.sendfull.com/guides/sociotechnical-systems/ : People and technology, designed together.
+- https://www.sendfull.com/guides/automation-strategy-gap/ : The misalignment between automation aspirations and what implementation requires.
 - https://www.sendfull.com/glossary/ : Short definitions.
 - https://www.sendfull.com/faq/ : Short answers
 - https://www.sendfull.com/book-tour/ : Talks
