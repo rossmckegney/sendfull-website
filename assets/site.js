@@ -1,4 +1,4 @@
-/* Sendfull static site behaviours: mobile nav, scroll reveal, hero word rotation. */
+/* Sendfull static site behaviours: mobile nav, scroll reveal, and section headings. */
 (function () {
   'use strict';
 
@@ -83,56 +83,6 @@
        inner scroll containers (the app pages scroll <body>, not window). */
     document.addEventListener('scroll', check, { capture: true, passive: true });
     window.addEventListener('resize', check, { passive: true });
-  }
-
-  /* ---------------------------------------------------------------- */
-  /* Hero rotating word (homepage)                                    */
-  /* ---------------------------------------------------------------- */
-  function initHeroWords() {
-    var row = document.querySelector('[data-hero-words]');
-    if (!row) return;
-
-    var disciplines = [
-      'for product teams',
-      'the diagnostic',
-      'the workshop',
-      'the book',
-    ];
-    var words = row.querySelectorAll('._word_11075_122');
-    if (words.length < 2) return;
-
-    var current = words[0];
-    var incoming = words[1];
-    var index = 0;
-
-    if (reducedMotion) {
-      current.textContent = disciplines[0];
-      current.setAttribute('data-status', 'entered');
-      incoming.setAttribute('data-status', 'exiting');
-      return;
-    }
-
-    function cycle() {
-      var next = (index + 1) % disciplines.length;
-      // incoming word takes the next discipline and enters
-      incoming.textContent = disciplines[next];
-      incoming.setAttribute('data-status', 'entering');
-      // current word exits
-      current.setAttribute('data-status', 'exiting');
-
-      // after the enter animation settles, mark entered and swap roles
-      window.setTimeout(function () {
-        incoming.setAttribute('data-status', 'entered');
-        var tmp = current;
-        current = incoming;
-        incoming = tmp;
-        index = next;
-        // reset the now-hidden word so it is ready to enter next time
-        incoming.setAttribute('data-status', 'exiting');
-      }, 1600);
-    }
-
-    window.setInterval(cycle, 4500);
   }
 
   /* ---------------------------------------------------------------- */
@@ -360,7 +310,6 @@
     initMobileNav();
     initNavCurrent();
     initScrollReveal();
-    initHeroWords();
     initScrollIndicator();
     initDecode();
     initFloatingLabels();
