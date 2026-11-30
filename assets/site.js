@@ -234,31 +234,36 @@
     });
   }
 
-  /* Homepage section links. Matches the original nav: the link for the
-     section in the middle of the viewport is marked aria-current, and
-     the logo is active only at the top. Other pages highlight Contact
-     when that is the current URL. */
+  /* The header marks the current page. The sidebar marks the section
+     in the middle of the viewport. The logo is active only at the top
+     of the homepage. */
   function initNavCurrent() {
     var links = Array.prototype.slice.call(
-      document.querySelectorAll('._navLink_vtju4_59, ._mobileNavLink_vtju4_156')
+      document.querySelectorAll('._navLink_vtju4_59, ._mobileNavLink_vtju4_156, .site-header-nav a, .section-nav a')
     );
     var logo = document.querySelector('._logo_vtju4_27');
     if (!links.length) return;
 
+    function pathOf(url) {
+      return url.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+    }
+
     function norm(href) {
-      var u = new URL(href, location.origin);
-      var path = u.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
-      if (path === '/') return u.hash ? '/#' + u.hash.replace(/^#/, '') : '/';
+      var u = new URL(href, location.href);
+      var path = pathOf(u);
+      if (u.hash && path === here) return path + '#' + u.hash.replace(/^#/, '');
       return path;
     }
 
+    var here = pathOf(location);
+
     function apply(key) {
       links.forEach(function (a) {
-        if (key !== '/' && norm(a.getAttribute('href')) === key) {
-          a.setAttribute('aria-current', 'page');
-        } else {
-          a.removeAttribute('aria-current');
-        }
+        var n = norm(a.getAttribute('href'));
+        var header = a.closest && a.closest('.site-header-nav');
+        var on = header ? n === here : (key !== '/' && n === key);
+        if (on) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
       });
       if (logo) {
         if (key === '/') logo.setAttribute('data-active', 'true');
@@ -266,27 +271,24 @@
       }
     }
 
-    var path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
-    var home = path === '/';
-
-    if (!home) {
-      apply(norm(location.href));
-      return;
+    var seen = {};
+    var sections = [];
+    if (here === '/') {
+      var intro = document.getElementById('intro');
+      if (intro) sections.push({ el: intro, key: '/' });
     }
+    links.forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (pathOf(u) !== here || !u.hash) return;
+      var id = u.hash.replace(/^#/, '');
+      if (seen[id]) return;
+      var el = document.getElementById(id);
+      if (!el) return;
+      seen[id] = true;
+      sections.push({ el: el, key: here + '#' + id });
+    });
 
-    var map = [
-      ['intro', '/'],
-      ['about', '/#about'],
-      ['offerings', '/#offerings'],
-      ['newsletter', '/#newsletter']
-    ];
-    var sections = map
-      .map(function (pair) {
-        return { el: document.getElementById(pair[0]), key: pair[1] };
-      })
-      .filter(function (s) { return s.el; });
-
-    apply(location.hash ? '/#' + location.hash.replace(/^#/, '') : '/');
+    apply(location.hash ? here + location.hash : here);
 
     if (!sections.length || !('IntersectionObserver' in window)) return;
 
