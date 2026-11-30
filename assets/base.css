@@ -805,11 +805,11 @@
 .site-header-bar {
   position: fixed;
   z-index: var(--zIndex5);
-  top: calc(var(--spaceOuter) - 4px);
+  top: var(--spaceOuter);
   right: var(--spaceOuter);
   display: flex;
   align-items: center;
-  gap: var(--spaceL);
+  height: 36px;
 }
 .site-header-nav {
   display: flex;
@@ -826,9 +826,6 @@
 .site-header-nav a:hover,
 .site-header-nav a[aria-current="page"] {
   color: var(--accent);
-}
-a.nav-book-call {
-  position: static;
 }
 ._navList_vtju4_51:not(:has(a)) {
   display: none;
@@ -937,12 +934,8 @@ a.nav-book-call {
   margin-top: var(--space2XL);
 }
 @media (max-width: 696px), (max-height: 696px) {
-  .site-header-nav {
-    display: none;
-  }
   .site-header-bar {
-    right: calc(var(--spaceOuter) + 3.25rem);
-    top: calc(var(--spaceOuter) - 10px);
+    display: none;
   }
   .sample-readout dl,
   .scoping-layout {
