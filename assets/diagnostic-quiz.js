@@ -599,13 +599,13 @@
       requestAnimationFrame(function () {
         if (fill) fill.style.width = pct + '%';
       });
-      barExtraEl.innerHTML = '<a href="/diagnostic" class="nav-link">Exit</a>';
+      barExtraEl.innerHTML = '<a href="/diagnostic/" class="nav-link">Exit</a>';
     } else if (state.phase === 'lead') {
       barExtraEl.innerHTML =
-        '<a href="/diagnostic" class="nav-link">Exit</a>' + savedResultsLink();
+        '<a href="/diagnostic/" class="nav-link">Exit</a>' + savedResultsLink();
       bindSavedResults();
     } else if (state.phase === 'results') {
-      barExtraEl.innerHTML = '<a href="/diagnostic" class="nav-link">Overview</a>';
+      barExtraEl.innerHTML = '<a href="/diagnostic/" class="nav-link">Overview</a>';
     } else {
       barExtraEl.innerHTML = '';
     }
@@ -697,9 +697,9 @@
       '<input type="checkbox" id="lf-agree" />' +
       '<label for="lf-agree">' +
       'I understand this is informational, not professional advice. I agree to the ' +
-      '<a class="textlink" href="/terms" target="_blank" rel="noopener">Terms of Use</a>' +
+      '<a class="textlink" href="/terms/" target="_blank" rel="noopener">Terms of Use</a>' +
       ' and ' +
-      '<a class="textlink" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.' +
+      '<a class="textlink" href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.' +
       '</label>' +
       '</div>' +
       '<div class="q-nav">' +
@@ -931,8 +931,8 @@
       '<h2 class="h3">Next</h2>' +
       '<p>The workshop is the next step. Two hours for 5 to 8 senior leaders. You diagnose, then sequence the work.</p>' +
       '<ul class="next-list">' +
-      '<li><a class="textlink" href="/workshop">AI Automation Workshop</a></li>' +
-      '<li><a class="textlink" href="/book-a-call" data-ga-event="book_call_click">Book a call</a></li>' +
+      '<li><a class="textlink" href="/workshop/">AI Automation Workshop</a></li>' +
+      '<li><a class="textlink" href="/book-a-call/" data-ga-event="book_call_click">Book a call</a></li>' +
       '<li><a class="textlink" href="https://rosenfeldmedia.com/books/what-your-machines-should-do/" target="_blank" rel="noreferrer">What Your Machines Should Do</a></li>' +
       '</ul>' +
       '<div class="result-actions">' +
@@ -942,7 +942,7 @@
       '</div>' +
       '<p class="muted" id="diag-email-status" data-email-status="' + esc(emailNote) + '">' +
       esc(emailStatusText(emailNote)) + '</p>' +
-      '<p class="results-disclaimer-short">Informational only, not professional advice. <a class="textlink" href="/terms">Terms</a>.</p>' +
+      '<p class="results-disclaimer-short">Informational only, not professional advice. <a class="textlink" href="/terms/">Terms</a>.</p>' +
       '</div></div>';
 
     window.SendfullMatrix.render(host.querySelector('#results-matrix'), r, 'You are here');
@@ -1148,7 +1148,7 @@
       render();
     } else if (state.phase === 'questions') {
       if (state.qIndex === 0) {
-        window.location.href = '/diagnostic';
+        window.location.href = '/diagnostic/';
       } else {
         state.qIndex -= 1;
         render();
