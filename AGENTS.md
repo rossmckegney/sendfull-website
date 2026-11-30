@@ -18,7 +18,7 @@ Final copy only: never publish notes about how content was sourced, generated, o
 
 New pages use one system. `assets/base.css` holds the tokens, the Gotham `@font-face` rules, and shared pieces such as the Book a call closer. `assets/index-CfsHLNlG.css` holds the layout. `assets/site.js` runs the nav. Copy the header, footer, and Book a call closer from the homepage.
 
-The nav is the homepage section links only: About, Offerings, Newsletter, and Contact. On the homepage, `site.js` highlights the section in view. Do not add page links to the nav. Put new pages in the footer link group.
+The top nav is About, Offerings, Newsletter, Diagnostic, Workshop, Book, and Contact, plus a Book a call button to `/contact/`. On the homepage, `site.js` highlights the section in view. Put additional pages in the footer link group.
 
 The one typeface is Gotham, self-hosted as `assets/gotham-*.woff2` with `font-display: swap`. Preload book (400) and medium (500). Do not add Google Fonts or a second family.
 

@@ -775,6 +775,114 @@
   margin-top: 120px;
   text-align: center;
 }
+a.nav-book-call {
+  position: fixed;
+  z-index: var(--zIndex5);
+  top: calc(var(--spaceOuter) - 4px);
+  right: var(--spaceOuter);
+}
+.hero-sub {
+  max-width: 36ch;
+  margin: var(--spaceL) auto 0;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spaceM);
+  margin-top: var(--spaceXL);
+}
+.credibility {
+  padding: var(--space2XL) var(--spaceL) 0;
+  text-align: center;
+}
+.credibility ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spaceM) var(--spaceL);
+  list-style: none;
+  margin: var(--spaceM) auto 0;
+  padding: 0;
+  max-width: var(--maxWidthL);
+}
+.credibility li {
+  margin: 0;
+  font-weight: var(--fontWeightMedium);
+  letter-spacing: 0.04em;
+}
+.sample-readout {
+  margin: var(--spaceL) 0;
+  padding: var(--spaceL);
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+  text-align: left;
+}
+.sample-readout dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spaceM);
+  margin: var(--spaceM) 0 0;
+}
+.sample-readout dt {
+  color: #b84336;
+  font-size: var(--fontSizeBodyXS);
+  font-weight: var(--fontWeightMedium);
+}
+.sample-readout dd {
+  margin: 0.15rem 0 0;
+}
+.guide-cta {
+  margin: var(--space2XL) 0;
+  padding: var(--spaceL);
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+}
+.guide-cta p {
+  margin: var(--spaceS) 0 var(--spaceM);
+}
+.substack-embed {
+  margin: var(--space2XL) 0;
+  max-width: 100%;
+}
+.substack-embed iframe {
+  max-width: 100%;
+  border: 1px solid #c4a0b0;
+  background: #fffbf7;
+}
+.scoping-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  gap: var(--space2XL);
+  align-items: start;
+  width: min(100%, 960px);
+  margin: 0 auto;
+}
+.scoping-expect {
+  padding: var(--spaceL);
+  background: #fffbf7;
+  border: 1px solid #c4a0b0;
+  border-radius: 16px;
+}
+.scoping-expect ul {
+  margin: var(--spaceM) 0 0;
+  padding-left: 1.2em;
+}
+.invite-speak {
+  margin-top: var(--space2XL);
+}
+@media (max-width: 696px), (max-height: 696px) {
+  a.nav-book-call {
+    right: calc(var(--spaceOuter) + 3.25rem);
+    top: calc(var(--spaceOuter) - 10px);
+  }
+  .sample-readout dl,
+  .scoping-layout {
+    grid-template-columns: 1fr;
+  }
+}
 @media (max-width: 696px) {
   .book-page .book-tour-hero {
     grid-template-columns: 1fr;
