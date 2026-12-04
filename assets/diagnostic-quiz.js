@@ -443,6 +443,7 @@
      ANALYTICS + RESULTS EMAIL
      ============================================================ */
   var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mykdjprq';
+  var SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzC3HqLrSRdYav27J2KmE0iF1TgejydlwcWZe6EEuAWIe0872ht-uwsZa6gdvRI6_mVEw/exec';
   var SENDFULL_EMAIL = 'hello@sendfull.com';
 
   /* Numeric LinkedIn Campaign Manager conversion IDs. Unset until created,
@@ -570,6 +571,76 @@
       });
   }
 
+  /* Integer 0–4, or null. The sheet drops the whole row if any answer is off. */
+  function sheetAnswer(value) {
+    if (typeof value !== 'number' || value !== Math.floor(value) || value < 0 || value > 4) {
+      return null;
+    }
+    return value;
+  }
+
+  /* Shape the completed run for the private sheet. Throws on anything the
+     web app would reject, so the caller can skip the POST. Question ids
+     are already q1–q15 in section order; the keys are assigned by that
+     order so a future id change still lands in q1–q15. */
+  function buildSheetPayload(lead, answers) {
+    if (QUESTIONS.length !== 15) throw new Error('invalid answers');
+    lead = lead || {};
+    answers = answers || {};
+    var mapped = {};
+    var i;
+    for (i = 0; i < 15; i++) {
+      var n = sheetAnswer(answers[QUESTIONS[i].id]);
+      if (n === null) throw new Error('invalid answers');
+      mapped['q' + (i + 1)] = n;
+    }
+    var section1 = mapped.q1 + mapped.q2 + mapped.q3 + mapped.q4 + mapped.q5;
+    var section2 = mapped.q6 + mapped.q7 + mapped.q8 + mapped.q9 + mapped.q10;
+    var section3 = mapped.q11 + mapped.q12 + mapped.q13 + mapped.q14 + mapped.q15;
+    var name = String(lead.name == null ? '' : lead.name).trim();
+    var email = String(lead.email == null ? '' : lead.email).trim();
+    var initiative = String(lead.initiative == null ? '' : lead.initiative).trim();
+    if (!name || !EMAIL_RE.test(email) || !initiative) throw new Error('invalid lead');
+
+    var could = section2 / 20;
+    var should = section3 / 20;
+    var quadrant = getQuadrant(could, should);
+    var riskBand = getRiskBand(section1);
+    var recommendationKey = getRecommendationKey(quadrant, section1);
+    var payload = {
+      name: name,
+      email: email,
+      company: String(lead.company == null ? '' : lead.company).trim(),
+      role: String(lead.role == null ? '' : lead.role).trim(),
+      initiative: initiative,
+      context: String(lead.context == null ? '' : lead.context).trim(),
+      answers: mapped,
+      section1: section1,
+      section2: section2,
+      section3: section3,
+      riskBand: riskBand,
+      quadrant: quadrant,
+      recommendationKey: recommendationKey,
+      website: String(lead.website == null ? '' : lead.website),
+    };
+
+    var href = '';
+    try {
+      if (typeof location !== 'undefined' && location && location.href) {
+        href = String(location.href);
+      }
+    } catch (e) {
+      href = '';
+    }
+    if (
+      href.indexOf('https://www.sendfull.com/') === 0 ||
+      href.indexOf('https://sendfull.com/') === 0
+    ) {
+      payload.pageUrl = href;
+    }
+    return payload;
+  }
+
   function firstUnanswered() {
     for (var i = 0; i < QUESTIONS.length; i++) {
       if (state.answers[QUESTIONS[i].id] === undefined) return i;
@@ -683,6 +754,7 @@
     host.innerHTML =
       '<h2 class="h2" id="diag-heading" tabindex="-1">Who you are, and which project.</h2>' +
       '<form class="lead-form" novalidate id="lead-form">' +
+      '<input type="text" name="website" id="lf-website" tabindex="-1" autocomplete="off" aria-hidden="true" value="" style="position:absolute;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;" />' +
       '<div class="form-grid">' +
       field('lf-name', 'Your name', 'input', f.name, 'Jane Rivera', 'name') +
       field('lf-email', 'Work email', 'input', f.email, 'jane@company.com', 'email', 'email') +
@@ -774,9 +846,11 @@
       var el = host.querySelector('[data-key="' + key + '"]');
       return el ? el.value : '';
     };
+    var websiteEl = host.querySelector('#lf-website');
     var form = {
       name: get('name'), email: get('email'), company: get('company'),
       role: get('role'), initiative: get('initiative'), context: get('context'),
+      website: websiteEl ? websiteEl.value : '',
     };
     var errors = {};
     if (!form.name.trim()) errors.name = 'Please add your name.';
@@ -815,6 +889,7 @@
       handleLeadSubmit({
         name: form.name.trim(), email: form.email.trim(), company: form.company.trim(),
         role: form.role.trim(), initiative: form.initiative.trim(), context: form.context.trim(),
+        website: form.website,
       });
     }
   }
@@ -1257,6 +1332,17 @@
           step_count: TOTAL_QUESTIONS
         });
         sendResultsEmail(state.lead, r);
+        try {
+          var sheetPayload = buildSheetPayload(state.lead, state.answers);
+          fetch(SHEET_WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(sheetPayload),
+          }).catch(function () {});
+        } catch (e) {
+          /* sheet save must never break the results screen */
+        }
       }
       state.phase = 'results';
       writeShareHash(r);
@@ -1334,9 +1420,15 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
-    init();
+  if (typeof document !== 'undefined' && document && document.getElementById) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  }
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { buildSheetPayload: buildSheetPayload };
   }
 })();
