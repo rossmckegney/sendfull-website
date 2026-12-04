@@ -860,6 +860,30 @@
 .section-nav a[aria-current="page"] {
   color: var(--accent);
 }
+.privacy-page .book-tour-inner > h2 {
+  scroll-margin-top: 5.5rem;
+}
+.privacy-page .book-tour-inner > ul {
+  margin: var(--spaceM) 0 0;
+  padding-left: 1.25em;
+  max-width: 68ch;
+  color: var(--textBody);
+  font-size: var(--fontSizeBodyM);
+  line-height: var(--lineHeightBody);
+}
+.privacy-page .book-tour-inner > ul li + li {
+  margin-top: var(--spaceS);
+}
+.privacy-page .book-tour-inner > ul + .book-tour-prose {
+  margin-top: var(--spaceM);
+}
+@media (max-width: 696px) {
+  .privacy-page .section-nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spaceM);
+  }
+}
 .sample-readout {
   margin: var(--spaceL) 0;
   padding: var(--spaceL);

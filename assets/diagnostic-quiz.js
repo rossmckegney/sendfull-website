@@ -431,7 +431,7 @@
     answers: {},
     qIndex: 0,
     result: null,
-    emailStatus: null, // null | sending | sent | failed
+    emailStatus: null, // null | saved | shared
     viewingSaved: false,
     booted: false,
   };
@@ -440,11 +440,9 @@
   var panelEl, stageEl, barExtraEl, progressSlotEl;
 
   /* ============================================================
-     ANALYTICS + RESULTS EMAIL
+     ANALYTICS
      ============================================================ */
-  var FORMSPREE_ENDPOINT = 'https://formspree.io/f/mykdjprq';
   var SHEET_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzC3HqLrSRdYav27J2KmE0iF1TgejydlwcWZe6EEuAWIe0872ht-uwsZa6gdvRI6_mVEw/exec';
-  var SENDFULL_EMAIL = 'hello@sendfull.com';
 
   /* Numeric LinkedIn Campaign Manager conversion IDs. Unset until created,
      so lintrk is not called with a guessed id. */
@@ -471,104 +469,10 @@
     }
   }
 
-  function emailStatusText(status) {
-    if (status === 'sent') return 'Sent to Sendfull. We’ll be in touch.';
-    if (status === 'failed') return 'Could not send. Email ' + SENDFULL_EMAIL + '.';
-    if (status === 'saved') return 'Saved in this browser.';
-    if (status === 'shared') return 'Shared scores. No name or email is in this link.';
-    return 'Sending a summary to Sendfull.';
-  }
-
-  function setEmailStatus(status) {
-    state.emailStatus = status;
-    var el = document.getElementById('diag-email-status');
-    if (el) {
-      el.textContent = emailStatusText(status);
-      el.setAttribute('data-email-status', status);
-    }
-  }
-
-  /* Plain-text body for the results email. */
-  function buildResultsBody(lead, result) {
-    var quad = QUADRANTS[result.quadrant];
-    var band = RISK_BANDS[result.riskBand];
-    var rec = RECOMMENDATIONS[result.recommendationKey];
-    var lines = [
-      'AUTOMATION READINESS DIAGNOSTIC — RESULTS',
-      '',
-      'Name: ' + (lead.name || '(not given)'),
-      'Email: ' + (lead.email || '(not given)'),
-      'Company: ' + (lead.company || '(not given)'),
-      'Role: ' + (lead.role || '(not given)'),
-      'Initiative assessed: ' + (lead.initiative || '(not given)'),
-    ];
-    if (lead.context) lines.push('What it does: ' + lead.context);
-    lines.push('');
-    lines.push('QUADRANT: ' + quad.name);
-    lines.push(quad.headline + ' ' + quad.summary);
-    lines.push('');
-    lines.push(
-      'Could you automate? (capability): ' +
-        Math.round(result.could * 100) + '% (' + result.section2 + '/20)'
-    );
-    lines.push(
-      'Should you automate? (value): ' +
-        Math.round(result.should * 100) + '% (' + result.section3 + '/20)'
-    );
-    lines.push(
-      'Strategy Gap Risk: ' + band.label + ' (' + result.riskScore +
-        '/20, band ' + band.range + ')'
-    );
-    lines.push('');
-    lines.push('RECOMMENDED NEXT STEP — ' + rec.chapter);
-    lines.push(rec.title);
-    lines.push(rec.body);
-    return lines.join('\n');
-  }
-
-  /* POST the completed result to Formspree. Only the form's recipient
-     (hello@sendfull.com) receives it — the respondent is NOT copied.
-     Fire-and-forget — never blocks the results UI. */
-  function sendResultsEmail(lead, result) {
-    if (!lead || !lead.email) {
-      setEmailStatus('failed');
-      return;
-    }
-    setEmailStatus('sending');
-
-    var quad = QUADRANTS[result.quadrant];
-    var fd = new FormData();
-    fd.append('email', lead.email); // reply-to
-    fd.append(
-      '_subject',
-      'Automation Readiness Diagnostic — ' + (lead.name || lead.email) +
-        ' (' + quad.name + ')'
-    );
-    fd.append('name', lead.name || '');
-    fd.append('company', lead.company || '');
-    fd.append('role', lead.role || '');
-    fd.append('initiative', lead.initiative || '');
-    fd.append('quadrant', quad.name);
-    fd.append(
-      'strategy_gap_risk',
-      RISK_BANDS[result.riskBand].label + ' (' + result.riskScore + '/20)'
-    );
-    fd.append('message', buildResultsBody(lead, result));
-
-    fetch(FORMSPREE_ENDPOINT, {
-      method: 'POST',
-      headers: { Accept: 'application/json' },
-      body: fd,
-    })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        track('diagnostic_results_email_sent');
-        setEmailStatus('sent');
-      })
-      .catch(function () {
-        track('diagnostic_results_email_failed');
-        setEmailStatus('failed');
-      });
+  function resultsNote() {
+    if (state.emailStatus === 'shared') return 'Shared scores. No name or email is in this link.';
+    if (state.emailStatus === 'saved' || state.viewingSaved) return 'Saved in this browser.';
+    return '';
   }
 
   /* Integer 0–4, or null. The sheet drops the whole row if any answer is off. */
@@ -970,7 +874,7 @@
     var couldPct = Math.round(r.could * 100);
     var shouldPct = Math.round(r.should * 100);
     var initiative = (state.lead && state.lead.initiative) || 'This project';
-    var emailNote = state.emailStatus || (state.viewingSaved ? 'saved' : 'sending');
+    var note = resultsNote();
 
     host.innerHTML =
       '<div class="results">' +
@@ -1015,8 +919,7 @@
       '<button type="button" class="btn btn-ghost btn-sm" id="results-print">Print</button>' +
       '<button type="button" class="btn btn-ghost btn-sm" id="results-retake">Retake</button>' +
       '</div>' +
-      '<p class="muted" id="diag-email-status" data-email-status="' + esc(emailNote) + '">' +
-      esc(emailStatusText(emailNote)) + '</p>' +
+      (note ? '<p class="muted" id="diag-email-status">' + esc(note) + '</p>' : '') +
       '<p class="results-disclaimer-short">Informational only, not professional advice. <a class="textlink" href="/terms/">Terms</a>.</p>' +
       '</div></div>';
 
@@ -1331,7 +1234,6 @@
           tool: 'diagnostic',
           step_count: TOTAL_QUESTIONS
         });
-        sendResultsEmail(state.lead, r);
         try {
           var sheetPayload = buildSheetPayload(state.lead, state.answers);
           fetch(SHEET_WEB_APP_URL, {
