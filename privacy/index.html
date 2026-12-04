@@ -12,7 +12,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#F6F1EA" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, nofollow" />
     <meta
       name="description"
@@ -27,13 +27,23 @@
     <link rel="manifest" href="/manifest.json?v=3" />
     <link rel="preload" href="/assets/gotham-book-Bnaws0Ef.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/gotham-medium-0VT3RO8I.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/assets/base.css?v=23" />
+    <link rel="stylesheet" href="/assets/base.css?v=24" />
     <link rel="stylesheet" href="/assets/index-CfsHLNlG.css" />
-    <link rel="stylesheet" href="/assets/sendfull-app.css?v=15" />
+    <script src="/assets/site.js?v=10" defer></script>
     <title>Privacy Policy | Sendfull</title>
   </head>
-  <body class="sf-product" data-theme="light">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <body data-theme="light">
+    <script>
+      (function() {
+        var theme = localStorage.getItem('theme') || 'light';
+        document.body.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'dark' ? '#1D2758' : '#F6F1EA';
+        var scheme = document.querySelector('meta[name="color-scheme"]');
+        if (scheme) scheme.content = theme === 'light' ? 'light dark' : 'dark light';
+      })();
+    </script>
+    <a class="_hidden_1mhmf_2 _skip_j3vhn_12" data-show-on-focus="true" href="#main-content">Skip to main content</a>
     <!-- ================= NAV ================= -->
     <header class="_navbar_vtju4_2">
       <a href="/" class="_logo_vtju4_27" aria-label="Sendfull, The Automation Experts" data-navbar-item>
@@ -100,32 +110,24 @@
       </nav>
     </header>
 
-    <!-- ================= LEGAL ================= -->
-    <main id="main-content" class="_section_cvvm4_2 section">
-      <div class="container">
-        <article class="legal-doc">
-          <header class="stack gap-3" style="margin-bottom: var(--sp-7)">
-            <span class="eyebrow">Legal</span>
-            <h1 class="h1">Privacy Policy</h1>
-<nav class="section-nav" aria-label="On this page">
-          <a href="#1-what-we-collect">1. What we collect</a>
-          <a href="#2-what-we-do-with-it">2. What we do with it</a>
-          <a href="#3-what-we-do-not-do-with-it">3. What we do not do with it</a>
-          <a href="#4-services-we-use">4. Services we use</a>
-          <a href="#5-your-rights">5. Your rights</a>
-          <a href="#6-changes">6. Changes</a>
-          <a href="#7-contact">7. Contact</a>
-        </nav>
-            <p class="muted" style="font-size: 0.95rem">Last updated: December 4, 2026</p>
-          </header>
+    <main id="main-content" class="_container_j3vhn_2" tabindex="-1">
+      <article class="book-tour privacy-page _section_cvvm4_2">
+        <div class="book-tour-inner">
+          <h1 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="2">Privacy Policy</h1>
+          <nav class="section-nav" aria-label="On this page">
+            <a href="#1-what-we-collect">1. What we collect</a>
+            <a href="#2-what-we-do-with-it">2. What we do with it</a>
+            <a href="#3-what-we-do-not-do-with-it">3. What we do not do with it</a>
+            <a href="#4-services-we-use">4. Services we use</a>
+            <a href="#5-your-rights">5. Your rights</a>
+            <a href="#6-changes">6. Changes</a>
+            <a href="#7-contact">7. Contact</a>
+          </nav>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="s">Last updated: December 4, 2026</p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">This policy explains how Sendfull LLC (“Sendfull”) handles information on sendfull.com, including the automation diagnostic and the contact form.</p>
 
-          <p class="lead">
-            This policy explains how Sendfull LLC (“Sendfull”) handles information on
-            sendfull.com, including the automation diagnostic and the contact form.
-          </p>
-
-          <h2 class="h2" id="1-what-we-collect">1. What we collect</h2>
-          <p>When you take the diagnostic, you give us:</p>
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="1-what-we-collect">1. What we collect</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">When you take the diagnostic, you give us:</p>
           <ul>
             <li>Your name</li>
             <li>Your work email address</li>
@@ -133,119 +135,55 @@
             <li>The initiative you are assessing, and an optional one-sentence description</li>
             <li>Your responses to the diagnostic questions</li>
           </ul>
-          <p>
-            While a run is in progress, a draft of those details and answers is saved in
-            this browser’s localStorage so you can resume. That draft is not sent to
-            Sendfull. When you finish, the draft is removed and a copy of the finished
-            run — your details, your answers, and the result — is saved in localStorage
-            on that device. Clearing this site’s data in your browser removes it.
-          </p>
-          <p>
-            Finishing also emails a summary to the Sendfull team. The summary includes
-            your name, email, any company and role you gave, the initiative, your scores,
-            and the recommended next step. It does not include a copy of every answer.
-            The site does not email that summary to you.
-          </p>
-          <p>
-            Diagnostic answers and the contact details you enter are stored in a private Google Sheet that only Sendfull can access.
-          </p>
-          <p>
-            Google Analytics records pages visited on the whole site, and diagnostic
-            events such as starting, resuming, submitting your details, answering a
-            question, completing, and re-taking. Google receives that usage data, which
-            can include an approximate location.
-          </p>
-          <p>
-            Every page uses Gotham, a typeface hosted with this site. No font request
-            is sent to Google. Your diagnostic answers are not part of it.
-          </p>
-          <p>
-            The contact form collects the email address and message you type.
-          </p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">While a run is in progress, a draft of those details and answers is saved in this browser’s localStorage so you can resume. That draft is not sent to Sendfull. When you finish, the draft is removed and a copy of the finished run — your details, your answers, and the result — is saved in localStorage on that device. Clearing this site’s data in your browser removes it.</p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">Diagnostic answers and the contact details you enter are stored in a private Google Sheet that only Sendfull can access.</p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">Google Analytics records pages visited on the whole site, and diagnostic events such as starting, resuming, submitting your details, answering a question, completing, and re-taking. Google receives that usage data, which can include an approximate location.</p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">The contact form collects the email address and message you type.</p>
 
-          <h2 class="h2" id="2-what-we-do-with-it">2. What we do with it</h2>
-          <p>We use this information to:</p>
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="2-what-we-do-with-it">2. What we do with it</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">We use this information to:</p>
           <ul>
-            <li>
-              Email the diagnostic summary to hello@sendfull.com, and keep the in-progress
-              draft and the finished run in your browser, as described above
-            </li>
+            <li>Keep the in-progress draft and the finished run in your browser, as described above</li>
             <li>Reply to messages sent through the contact form</li>
             <li>Improve the diagnostic based on the responses we receive</li>
-            <li>
-              Occasionally email you about related Sendfull work, such as the book
-              <em>What Your Machines Should Do</em> or upcoming workshops
-            </li>
+            <li>Occasionally email you about related Sendfull work, such as the book <em>What Your Machines Should Do</em> or upcoming workshops</li>
           </ul>
-          <p>
-            The address you enter is included so we can reply. We do not automatically
-            send you a copy of your diagnostic results. You can opt out of follow-up
-            emails at any time by replying to any email from us or by contacting
-            <a class="textlink" href="mailto:hello@sendfull.com">hello@sendfull.com</a>.
-          </p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">The address you enter is included so we can reply. We do not automatically send you a copy of your diagnostic results. You can opt out of follow-up emails at any time by replying to any email from us or by contacting <a class="_link_1h1qj_2" href="mailto:hello@sendfull.com">hello@sendfull.com</a>.</p>
 
-          <h2 class="h2" id="3-what-we-do-not-do-with-it">3. What we do not do with it</h2>
-          <p>
-            We do not sell your information. We do not give it to other companies so they
-            can market their own products to you.
-          </p>
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="3-what-we-do-not-do-with-it">3. What we do not do with it</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">We do not sell your information. We do not give it to other companies so they can market their own products to you.</p>
 
-          <h2 class="h2" id="4-services-we-use">4. Services we use</h2>
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="4-services-we-use">4. Services we use</h2>
           <ul>
-            <li>
-              <strong>Google Analytics 4</strong> (measurement ID G-5BM6XJ7WQD), loaded
-              with gtag.js on every page, for the page views and diagnostic events above.
-            </li>
-            <li>
-              <strong>LinkedIn Insight Tag</strong> (partner ID 10418044) on every page, to measure ad performance.
-            </li>
-            <li>
-              <strong>Formspree</strong> (form
-              <a class="textlink" href="https://formspree.io/f/mykdjprq">formspree.io/f/mykdjprq</a>)
-              delivers the diagnostic summary and contact-form messages to
-              hello@sendfull.com. Formspree processes those fields in order to send that
-              email.
-            </li>
-            <li>
-              <strong>Gotham</strong> is self-hosted with this site. No font request is sent to Google.
-            </li>
+            <li><strong>Google Analytics 4</strong> (measurement ID G-5BM6XJ7WQD), loaded with gtag.js on every page, for the page views and diagnostic events above.</li>
+            <li><strong>LinkedIn Insight Tag</strong> (partner ID 10418044) on every page, to measure ad performance.</li>
+            <li><strong>Google Sheets</strong> stores diagnostic answers and the contact details you enter. Only Sendfull can access that sheet.</li>
+            <li><strong>Formspree</strong> (<a class="_link_1h1qj_2" href="https://formspree.io/f/mykdjprq">formspree.io/f/mykdjprq</a>) delivers contact-form messages to hello@sendfull.com. Formspree processes those fields in order to send that email.</li>
             <li>GitHub Pages hosts the site.</li>
           </ul>
-          <p>
-            These services process information only as needed to provide their function.
-          </p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">These services process information only as needed to provide their function.</p>
 
-          <h2 class="h2" id="5-your-rights">5. Your rights</h2>
-          <p>You can ask us at any time to:</p>
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="5-your-rights">5. Your rights</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">You can ask us at any time to:</p>
           <ul>
             <li>See what information we have about you</li>
             <li>Correct or delete that information</li>
             <li>Stop sending you follow-up emails</li>
           </ul>
-          <p>
-            We will respond within 45 days. To make any of these requests, email
-            <a class="textlink" href="mailto:hello@sendfull.com">hello@sendfull.com</a>.
-          </p>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">We will respond within 45 days. To make any of these requests, email <a class="_link_1h1qj_2" href="mailto:hello@sendfull.com">hello@sendfull.com</a>.</p>
 
-          <h2 class="h2" id="6-changes">6. Changes</h2>
-          <p>
-            We may update this policy. The current version will always be at this URL, with
-            the “Last updated” date reflecting the most recent change.
-          </p>
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="6-changes">6. Changes</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m">We may update this policy. The current version will always be at this URL, with the “Last updated” date reflecting the most recent change.</p>
 
-          <h2 class="h2" id="7-contact">7. Contact</h2>
-          <p>
-            <a class="textlink" href="mailto:hello@sendfull.com">hello@sendfull.com</a>
-          </p>
-        </article>
-      <div class="book-call-card">
-        <h2 id="book-call-heading" class="_heading_e2qtd_2" data-align="center" data-weight="medium" data-level="3">Book a call</h2>
-        <p class="_text_13dm1_2" data-align="center" data-size="m">A 30-minute scoping call.</p>
-        <a class="_button_7hj7f_2" href="/book-a-call/" data-ga-event="book_call_click"><span class="_text_7hj7f_132">Book a call</span></a>
-      </div>
+          <h2 class="_heading_e2qtd_2" data-align="auto" data-weight="medium" data-level="4" id="7-contact">7. Contact</h2>
+          <p class="_text_13dm1_2 book-tour-prose" data-size="m"><a class="_link_1h1qj_2" href="mailto:hello@sendfull.com">hello@sendfull.com</a></p>
 
-      </div>
-    </main>
+          <section class="book-call-card" aria-labelledby="book-call-heading">
+            <h2 id="book-call-heading" class="_heading_e2qtd_2" data-align="center" data-weight="medium" data-level="4">Book a call</h2>
+            <p class="_text_13dm1_2" data-align="center" data-size="m">A 30-minute scoping call.</p>
+            <a class="_button_7hj7f_2" href="/book-a-call/" data-ga-event="book_call_click"><span class="_text_7hj7f_132">Book a call</span></a>
+          </section>
+        </div>
 
     <!-- ================= FOOTER ================= -->
 
@@ -295,8 +233,8 @@
         <span class="_madeWith_zcznm_26">Made with <span class="_heart_zcznm_31">🩷</span> in Oakland &amp; Toronto</span>
       </span>
     </footer>
-
-  <script src="/assets/site.js?v=10" defer></script>
+      </article>
+    </main>
   <script type="text/javascript">
 _linkedin_partner_id = "10418044";
 window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
