@@ -1,6 +1,6 @@
 # Sendfull
 
-Sendfull helps product teams decide where automation fits, and where it does not. Stefanie Hutka, PhD, is Head of Design Research. Her book, What Your Machines Should Do, was published by Rosenfeld Media on November 10, 2026.
+Sendfull works with product teams to decide where automation fits, and where it does not. Stefanie Hutka, PhD, is Head of Design Research. Her book, What Your Machines Should Do, was published by Rosenfeld Media on November 10, 2026.
 
 ## Pages
 
