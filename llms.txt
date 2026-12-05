@@ -16,6 +16,7 @@ Sendfull works with product teams to decide where automation fits, and where it 
 - https://www.sendfull.com/guides/ : Guides on what to automate, human-in-the-loop, cognitive offloading, and AI adoption mistakes.
 - https://www.sendfull.com/guides/what-to-automate/ : Tasks, not jobs. Could you, and should you.
 - https://www.sendfull.com/guides/human-in-the-loop/ : Human-in-the-loop and human-on-the-loop.
+- https://www.sendfull.com/guides/human-in-the-loop-examples/ : A parking machine, a service queue, and the tasks narrow enough to run alone.
 - https://www.sendfull.com/guides/cognitive-offloading/ : When a tool expands thinking, and when it replaces it.
 - https://www.sendfull.com/guides/ai-adoption-mistakes/ : The Automation Strategy Gap and the full automation fallacy.
 - https://www.sendfull.com/guides/what-ai-cant-automate/ : Tacit knowledge resists automation.
