@@ -1,18 +1,20 @@
+The guides section was removed on Dec 6 2026.
+
 # Sendfull search content pipeline
 
 First pass, 28 Nov 2026. Each live page answers one query product and design leaders search for, using Stef Hutka’s Sendfull essays. Quotes on the pages are hers. The essays stay on Substack.
 
 ## Live this pass
 
-| Page | Target query | Source essay |
-| --- | --- | --- |
-| https://www.sendfull.com/guides/what-ai-cant-automate/ | what AI can't automate | [ep. 87. What AI Can (and Can't) Automate](https://sendfull.substack.com/p/what-ai-can-and-cant-automate) |
-| https://www.sendfull.com/guides/ai-agent-oversight/ | AI agent oversight | [ep. 64. What AI Design Can Learn from Decades of Human Factors Research](https://sendfull.substack.com/p/ep-64-what-can-ai-design-learn-from); [ep. 75. Still in the Loop](https://sendfull.substack.com/p/ep-75-still-in-the-loop) |
-| https://www.sendfull.com/guides/synthetic-users/ | synthetic users | [ep. 101. AI knows the average. Except, your users aren't average.](https://sendfull.substack.com/p/ep-101-ai-knows-the-average-except) |
-| https://www.sendfull.com/guides/cognitive-traps-of-automation/ | cognitive traps of automation | [ep. 73. Cognitive Traps of Automation](https://sendfull.substack.com/p/ep-73-cognitive-traps-of-automation); [ep. 64](https://sendfull.substack.com/p/ep-64-what-can-ai-design-learn-from) |
-| https://www.sendfull.com/guides/sociotechnical-systems/ | sociotechnical systems and AI | [ep. 98. Putting the “socio” back in “sociotechnical”](https://sendfull.substack.com/p/ep-98-putting-the-socio-back-into) |
-| https://www.sendfull.com/guides/automation-strategy-gap/ | what is the automation strategy gap | [ep. 107. The Automation Strategy Gap](https://sendfull.substack.com/p/ep-107-the-automation-strategy-gap) |
-| https://www.sendfull.com/guides/human-in-the-loop-examples/ | human in the loop examples | [ep. 76. A Parking Meter's Quiet AI Design Wisdom](https://sendfull.substack.com/p/ep-76-still-in-the-loop-a-parking) |
+| Target query | Source essay |
+| --- | --- |
+| what AI can't automate | [ep. 87. What AI Can (and Can't) Automate](https://sendfull.substack.com/p/what-ai-can-and-cant-automate) |
+| AI agent oversight | [ep. 64. What AI Design Can Learn from Decades of Human Factors Research](https://sendfull.substack.com/p/ep-64-what-can-ai-design-learn-from); [ep. 75. Still in the Loop](https://sendfull.substack.com/p/ep-75-still-in-the-loop) |
+| synthetic users | [ep. 101. AI knows the average. Except, your users aren't average.](https://sendfull.substack.com/p/ep-101-ai-knows-the-average-except) |
+| cognitive traps of automation | [ep. 73. Cognitive Traps of Automation](https://sendfull.substack.com/p/ep-73-cognitive-traps-of-automation); [ep. 64](https://sendfull.substack.com/p/ep-64-what-can-ai-design-learn-from) |
+| sociotechnical systems and AI | [ep. 98. Putting the “socio” back in “sociotechnical”](https://sendfull.substack.com/p/ep-98-putting-the-socio-back-into) |
+| what is the automation strategy gap | [ep. 107. The Automation Strategy Gap](https://sendfull.substack.com/p/ep-107-the-automation-strategy-gap) |
+| human in the loop examples | [ep. 76. A Parking Meter's Quiet AI Design Wisdom](https://sendfull.substack.com/p/ep-76-still-in-the-loop-a-parking) |
 
 Already live, so not repeated this pass: what to automate, human in the loop, cognitive offloading, AI adoption mistakes, and the glossary.
 
