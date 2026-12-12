@@ -256,8 +256,8 @@ def fetch_cover(post: dict[str, object]) -> tuple[str, bytes, int, int]:
 
 def render_card(post: dict[str, object], src: str, width: int, height: int) -> str:
     lines = [
-        f'{INDENT_CARD}<a class="_postCard_1r3da_70" href="{escape(str(post["link"]), quote=True)}" target="_blank" rel="noopener noreferrer">',
-        f'{INDENT_CHILD}<img class="post-thumb" src="{escape(src, quote=True)}" width="{width}" height="{height}" alt="" />',
+        f'{INDENT_CARD}<a class="_postCard_1r3da_70" href="{escape(str(post["link"]), quote=True)}" target="_blank" rel="noopener noreferrer" data-ga-event="substack_click">',
+        f'{INDENT_CHILD}<img class="post-thumb" src="{escape(src, quote=True)}" width="{width}" height="{height}" alt="Artwork for {escape(str(post["title"]))}" loading="lazy" />',
     ]
     episode = str(post["episode"])
     if episode:
